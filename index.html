@@ -93,10 +93,6 @@ permalink: /
       --accent-badge: #E8F3ED;
       --accent-border: rgba(10, 92, 56, 0.22);
 
-      --gold: #B45309;
-      --gold-bg: #FEF3C7;
-      --gold-border: #FDE68A;
-
       --font-body: "Newsreader", Georgia, serif;
       --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -129,10 +125,6 @@ permalink: /
       --accent-soft: rgba(52, 211, 153, 0.12);
       --accent-badge: rgba(52, 211, 153, 0.14);
       --accent-border: rgba(52, 211, 153, 0.26);
-
-      --gold: #FCD34D;
-      --gold-bg: rgba(245, 158, 11, 0.15);
-      --gold-border: rgba(245, 158, 11, 0.35);
 
       --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
       --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
@@ -183,17 +175,6 @@ permalink: /
       top: 1rem;
     }
 
-    /* Reading Progress Bar */
-    #reading-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      background: var(--accent);
-      width: 0%;
-      z-index: 9999;
-      transition: width 0.1s linear;
-    }
 
     /* Links */
     a {
@@ -365,8 +346,7 @@ permalink: /
       transition: transform var(--transition), box-shadow var(--transition);
     }
     .avatar-wrapper:hover {
-      transform: scale(1.02);
-      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
     }
 
     .avatar-img {
@@ -517,6 +497,14 @@ permalink: /
       border-top: 1px solid var(--hairline);
     }
 
+    .theme-svg {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      vertical-align: middle;
+      color: currentColor;
+    }
+
     /* ==========================================================================
        Main Column Content
        ========================================================================== */
@@ -575,134 +563,45 @@ permalink: /
       font-weight: 600;
     }
 
-    /* Hero Quick Highlights & Snapshot Cards */
-    .hero-snapshot-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
-      margin: 1.75rem 0 1.5rem;
-    }
-
-    @media (min-width: 600px) {
-      .hero-snapshot-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (min-width: 1040px) {
-      .hero-snapshot-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .snapshot-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-md);
-      padding: 0.85rem 1rem;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      align-items: flex-start;
-      gap: 0.65rem;
-      transition: transform var(--transition), border-color var(--transition);
-    }
-    .snapshot-card:hover {
-      border-color: var(--accent-border);
-      transform: translateY(-2px);
-    }
-
-    .snapshot-icon {
-      font-size: 1.25rem;
-      line-height: 1;
-      margin-top: 2px;
-      flex-shrink: 0;
-    }
-
-    .snapshot-label {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      margin-bottom: 0.15rem;
-    }
-
-    .snapshot-value {
-      font-family: var(--font-sans);
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.3;
-    }
-
-    .snapshot-detail {
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      line-height: 1.25;
-    }
-
-    /* Hero Fast Actions (Download CV, Contact, Best Paper) */
-    .hero-actions {
+    /* Hero Quick Editorial Links */
+    .hero-links {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
       margin-top: 1.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
     }
 
-    .btn-action {
+    .hero-links a,
+    .hero-copy-email {
+      color: var(--accent);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      padding: 0;
+      text-decoration: none;
+      transition: color var(--transition);
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-sans);
-      font-size: 0.86rem;
-      font-weight: 600;
-      padding: 0.55rem 1.1rem;
-      border-radius: var(--radius-sm);
-      text-decoration: none;
-      transition: all var(--transition);
-      cursor: pointer;
+      gap: 0.35rem;
+    }
+    .hero-links a:hover,
+    .hero-copy-email:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
-    .btn-action--primary {
-      background: var(--accent);
-      color: #FFFFFF !important;
-      border: 1px solid var(--accent);
-    }
-    .btn-action--primary:hover {
-      background: var(--accent-hover);
-      text-decoration: none;
-      transform: translateY(-1px);
-    }
-
-    .btn-action--secondary {
-      background: var(--bg-surface);
-      color: var(--text-primary) !important;
-      border: 1px solid var(--hairline-strong);
-    }
-    .btn-action--secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent) !important;
-      text-decoration: none;
-      transform: translateY(-1px);
-    }
-
-    .btn-action--award {
-      background: var(--gold-bg);
-      color: var(--gold) !important;
-      border: 1px solid var(--gold-border);
-    }
-    .btn-action--award:hover {
-      filter: brightness(0.95);
-      text-decoration: none;
-      transform: translateY(-1px);
-    }
-
-    .btn-action svg {
-      width: 15px;
-      height: 15px;
-      fill: currentColor;
+    .hero-sep {
+      color: var(--text-muted);
+      user-select: none;
+      opacity: 0.6;
     }
 
     /* Badges & Tags */
@@ -723,10 +622,10 @@ permalink: /
     }
 
     .badge--award {
-      background: var(--gold-bg);
-      color: var(--gold);
-      border-color: var(--gold-border);
-      font-weight: 700;
+      background: var(--accent-badge);
+      color: var(--accent);
+      border-color: var(--accent-border);
+      font-weight: 600;
     }
 
     .badge--venue {
@@ -756,12 +655,10 @@ permalink: /
     }
     .pub-item:hover {
       border-color: var(--hairline-strong);
-      transform: translateY(-1px);
     }
 
     .pub-item--featured {
-      border-left: 4px solid var(--gold);
-      background: linear-gradient(to right, var(--gold-bg), var(--bg-card) 18%);
+      border-left: 3px solid var(--accent);
     }
 
     .pub-header {
@@ -870,37 +767,8 @@ permalink: /
     }
 
     /* ==========================================================================
-       Project Category Filters & Systems Grid
+       Applied Systems Grid
        ========================================================================== */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .filter-btn {
-      font-family: var(--font-sans);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 0.35rem 0.85rem;
-      border-radius: var(--radius-full);
-      background: var(--bg-surface);
-      color: var(--text-secondary);
-      border: 1px solid var(--hairline);
-      cursor: pointer;
-      transition: all var(--transition);
-    }
-    .filter-btn:hover {
-      border-color: var(--hairline-strong);
-      color: var(--text-primary);
-    }
-    .filter-btn.active {
-      background: var(--accent);
-      color: #FFFFFF;
-      border-color: var(--accent);
-    }
-
     .systems-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -919,19 +787,13 @@ permalink: /
       border-radius: var(--radius-md);
       padding: 1.35rem 1.4rem;
       box-shadow: var(--shadow-sm);
-      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      transition: border-color var(--transition);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
     .system-card:hover {
       border-color: var(--hairline-strong);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .system-card.hidden {
-      display: none;
     }
 
     .system-card-top {
@@ -1049,13 +911,9 @@ permalink: /
     }
     .skill-group:hover {
       border-color: var(--hairline-strong);
-      transform: translateY(-2px);
     }
 
     .skill-heading {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
       margin-bottom: 0.5rem;
     }
     .skill-heading h3 {
@@ -1063,9 +921,6 @@ permalink: /
       font-size: 1.02rem;
       font-weight: 700;
       color: var(--text-primary);
-    }
-    .skill-icon {
-      font-size: 1.2rem;
     }
 
     .skill-desc {
@@ -1218,42 +1073,6 @@ permalink: /
       color: var(--text-secondary);
     }
 
-    /* Floating Back-To-Top Button */
-    #back-to-top {
-      position: fixed;
-      bottom: 1.75rem;
-      right: 1.75rem;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--bg-surface);
-      border: 1px solid var(--hairline-strong);
-      color: var(--text-primary);
-      box-shadow: var(--shadow-md);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: all var(--transition);
-      z-index: 900;
-    }
-    #back-to-top.visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    #back-to-top:hover {
-      background: var(--accent);
-      color: #FFFFFF;
-      border-color: var(--accent);
-      transform: translateY(-2px);
-    }
-    #back-to-top svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-    }
 
     /* Toast Notification for Clipboard Copy */
     #toast-notification {
@@ -1311,9 +1130,6 @@ permalink: /
   <!-- Accessible Skip Link -->
   <a href="#main-content-start" class="skip-link">Skip to main content</a>
 
-  <!-- Top Scroll Reading Progress -->
-  <div id="reading-progress" aria-hidden="true"></div>
-
   <!-- SVG Icon Library (Zero External Dependencies) -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display: none;" aria-hidden="true">
     <!-- Google Scholar -->
@@ -1337,13 +1153,18 @@ permalink: /
     <symbol id="icon-copy" viewBox="0 0 24 24">
       <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
     </symbol>
-    <!-- Arrow Up -->
-    <symbol id="icon-arrow-up" viewBox="0 0 24 24">
-      <path d="M12 4l-8 8h5v8h6v-8h5z"/>
-    </symbol>
     <!-- Download -->
     <symbol id="icon-download" viewBox="0 0 24 24">
       <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+    </symbol>
+    <!-- Sun (Light Mode) -->
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <!-- Moon (Dark Mode) -->
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
   </svg>
 
@@ -1362,13 +1183,13 @@ permalink: /
           </div>
         </div>
         <button class="theme-toggle-btn" id="mobile-theme-btn" aria-label="Toggle dark/light theme">
-          <span class="theme-icon">☀️</span>
+          <span class="theme-icon"><svg class="theme-svg"><use href="#icon-sun"/></svg></span>
         </button>
       </div>
 
       <nav class="mobile-nav-scroll" aria-label="Mobile Sections">
         <a href="#overview" class="mobile-nav-pill active">Overview</a>
-        <a href="#publications" class="mobile-nav-pill">Publications (6)</a>
+        <a href="#publications" class="mobile-nav-pill">Publications</a>
         <a href="#systems" class="mobile-nav-pill">Applied Systems</a>
         <a href="#skills" class="mobile-nav-pill">Skills</a>
         <a href="#experience" class="mobile-nav-pill">Experience</a>
@@ -1389,39 +1210,18 @@ permalink: /
       <h1 class="sidebar-name">Ravi Prakash Srivastava</h1>
       <p class="sidebar-role">Software Engineer at <strong>SS Software Solutions</strong></p>
       <p class="sidebar-keywords">Trustworthy AI · Adversarial ML · DevSecOps</p>
-      <p class="sidebar-location">
-        <span>📍</span> Hyderabad, India
-      </p>
+      <p class="sidebar-location">Hyderabad, India</p>
 
       <!-- Desktop Section Navigation -->
       <nav class="sidebar-nav" aria-label="Desktop Sections">
-        <a href="#overview" class="active">
-          <span>Overview</span>
-        </a>
-        <a href="#publications">
-          <span>Publications</span>
-          <span class="nav-count">6</span>
-        </a>
-        <a href="#systems">
-          <span>Applied Systems</span>
-          <span class="nav-count">7</span>
-        </a>
-        <a href="#skills">
-          <span>Technical Skills</span>
-        </a>
-        <a href="#experience">
-          <span>Experience</span>
-        </a>
-        <a href="#education">
-          <span>Education &amp; Honors</span>
-        </a>
-        <a href="#news">
-          <span>Recent News</span>
-        </a>
-        <a href="/files/Ravi_Prakash_Srivastava_CV.pdf?v=2" target="_blank" rel="noopener noreferrer">
-          <span>Curriculum Vitae (PDF)</span>
-          <span class="nav-count">↗</span>
-        </a>
+        <a href="#overview" class="active">Overview</a>
+        <a href="#publications">Publications</a>
+        <a href="#systems">Applied Systems</a>
+        <a href="#skills">Technical Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education &amp; Honors</a>
+        <a href="#news">Recent News</a>
+        <a href="/files/Ravi_Prakash_Srivastava_CV.pdf?v=2" target="_blank" rel="noopener noreferrer">Curriculum Vitae (PDF) ↗</a>
       </nav>
 
       <!-- Social and Professional Links (All protected with rel="noopener noreferrer") -->
@@ -1448,8 +1248,8 @@ permalink: /
       <!-- Theme Switcher Button -->
       <div class="sidebar-theme-wrapper">
         <button class="theme-toggle-btn" id="theme-btn" aria-label="Toggle theme">
-          <span id="theme-btn-icon">☀️</span>
-          <span id="theme-btn-label">Toggle Mode</span>
+          <span id="theme-btn-icon"><svg class="theme-svg"><use href="#icon-sun"/></svg></span>
+          <span id="theme-btn-label">Theme</span>
         </button>
       </div>
     </aside>
@@ -1471,62 +1271,21 @@ permalink: /
           I earned my Master of Technology in <strong>Data Science &amp; Artificial Intelligence</strong> from the <strong>Indian Institute of Information Technology (IIIT), Ranchi</strong> with an 8.79/10 CGPA, supported by the prestigious national <strong>IETE Postgraduate Fellowship</strong>. My research investigates parameter-efficient fine-tuning (LoRA + EWC continual learning) and threat-modeling frameworks (STRIDE) to insulate large language models and vision architectures from context hijacking, cryptographic key leakage, and cross-domain distribution shifts.
         </p>
 
-        <!-- AT-A-GLANCE STAT CARDS -->
-        <div class="hero-snapshot-grid">
-          <div class="snapshot-card">
-            <span class="snapshot-icon">🎓</span>
-            <div>
-              <div class="snapshot-label">Education</div>
-              <div class="snapshot-value">M.Tech AI · 8.79</div>
-              <div class="snapshot-detail">IIIT Ranchi (IETE Fellow)</div>
-            </div>
-          </div>
-          <div class="snapshot-card">
-            <span class="snapshot-icon">🏆</span>
-            <div>
-              <div class="snapshot-label">Recognition</div>
-              <div class="snapshot-value">Best Paper 2026</div>
-              <div class="snapshot-detail">ICACA 2026 · Springer</div>
-            </div>
-          </div>
-          <div class="snapshot-card">
-            <span class="snapshot-icon">💼</span>
-            <div>
-              <div class="snapshot-label">Current Role</div>
-              <div class="snapshot-value">Software Engineer</div>
-              <div class="snapshot-detail">SS Software Solutions</div>
-            </div>
-          </div>
-          <div class="snapshot-card">
-            <span class="snapshot-icon">📄</span>
-            <div>
-              <div class="snapshot-label">Publications</div>
-              <div class="snapshot-value">6 Published / In Press</div>
-              <div class="snapshot-detail">2 Journals · 3 LNNS · 1 arXiv</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- QUICK ACTION BUTTONS -->
-        <div class="hero-actions">
-          <a href="/files/Ravi_Prakash_Srivastava_CV.pdf?v=2" target="_blank" rel="noopener noreferrer" class="btn-action btn-action--primary">
-            <svg><use href="#icon-download"/></svg>
-            <span>Download Updated CV (PDF)</span>
-          </a>
-          <button class="btn-action btn-action--secondary copy-email-btn" data-email="raviprakashshrivastav7@gmail.com" aria-label="Copy email address">
-            <svg><use href="#icon-copy"/></svg>
-            <span>Copy Email</span>
-          </button>
-          <a href="#publications" class="btn-action btn-action--award">
-            <span>🏆 Best Paper Award ↗</span>
-          </a>
+        <div class="hero-links">
+          <a href="/files/Ravi_Prakash_Srivastava_CV.pdf?v=2" target="_blank" rel="noopener noreferrer">Curriculum Vitae (PDF) ↗</a>
+          <span class="hero-sep">&middot;</span>
+          <button class="hero-copy-email copy-email-btn" data-email="raviprakashshrivastav7@gmail.com" aria-label="Copy email address">Copy Email</button>
+          <span class="hero-sep">&middot;</span>
+          <a href="https://scholar.google.com/citations?user=sElDRIMAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+          <span class="hero-sep">&middot;</span>
+          <a href="#publications">Selected Publications &darr;</a>
         </div>
       </section>
 
       <!-- PUBLICATIONS & RESEARCH HIGHLIGHTS -->
       <section class="section" id="publications">
         <div class="section-title">
-          <span>Selected Publications (6)</span>
+          <span>Selected Publications</span>
           <a href="https://scholar.google.com/citations?user=sElDRIMAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="badge">Google Scholar Profile ↗</a>
         </div>
 
@@ -1537,7 +1296,7 @@ permalink: /
             <div class="pub-header">
               <span class="pub-year">2026</span>
               <span class="badge badge--venue">Springer Nature · ICACA 2026</span>
-              <span class="badge badge--award">🏆 Best Paper Award</span>
+              <span class="badge badge--award">Best Paper Award</span>
             </div>
             <h3 class="pub-title">
               Adversarial Prompt Injection Attacks on Large Language Models: Cryptographic Key Leakage and Defense Strategies
@@ -1738,26 +1497,17 @@ permalink: /
         </div>
       </section>
 
-      <!-- APPLIED SYSTEMS & PROJECTS WITH EASY CATEGORY FILTERING -->
+      <!-- APPLIED SYSTEMS & PROJECTS -->
       <section class="section" id="systems">
         <div class="section-title">
           <span>Engineering &amp; Systems</span>
           <span class="pub-year">Production &amp; Prototypes</span>
         </div>
 
-        <!-- Easy Category Filter Pills -->
-        <div class="filter-bar" role="group" aria-label="Project category filters">
-          <button class="filter-btn active" data-filter="all">All Systems (7)</button>
-          <button class="filter-btn" data-filter="security">🛡️ AI &amp; LLM Security</button>
-          <button class="filter-btn" data-filter="mlops">⚡ MLOps &amp; Infrastructure</button>
-          <button class="filter-btn" data-filter="cv">👁️ Computer Vision &amp; NLP</button>
-          <button class="filter-btn" data-filter="fintech">💳 FinTech ML</button>
-        </div>
-
         <div class="systems-grid">
 
           <!-- 1. LLM Semantic Cache & Latency Router -->
-          <div class="system-card" data-category="security mlops">
+          <div class="system-card">
             <div class="system-card-top">
               <div class="system-category-tag">LLM Security &amp; Inference</div>
               <h3 class="system-card-title">
@@ -1789,7 +1539,7 @@ permalink: /
           </div>
 
           <!-- 2. AI-Powered Vulnerability Management Platform (SAST + DAST) -->
-          <div class="system-card" data-category="security mlops">
+          <div class="system-card">
             <div class="system-card-top">
               <div class="system-category-tag">DevSecOps &amp; Security</div>
               <h3 class="system-card-title">
@@ -1821,7 +1571,7 @@ permalink: /
           </div>
 
           <!-- 3. Production MLOps Pipeline & Governance -->
-          <div class="system-card" data-category="mlops">
+          <div class="system-card">
             <div class="system-card-top">
               <div class="system-category-tag">MLOps &amp; CI/CD</div>
               <h3 class="system-card-title">
@@ -1849,7 +1599,7 @@ permalink: /
           </div>
 
           <!-- 4. AI Clinical Chatbot & Rule Engine -->
-          <div class="system-card" data-category="cv">
+          <div class="system-card">
             <div class="system-card-top">
               <div class="system-category-tag">NLP &amp; Clinical Decision Support</div>
               <h3 class="system-card-title">
@@ -1877,7 +1627,7 @@ permalink: /
           </div>
 
           <!-- 5. Cross-Domain PEFT Summarizer (Master's Thesis) -->
-          <div class="system-card" data-category="cv security">
+          <div class="system-card">
             <div class="system-card-top">
               <div class="system-category-tag">M.Tech Thesis · IIIT Ranchi</div>
               <h3 class="system-card-title">Cross-Domain PEFT Summarizer (BART + LoRA)</h3>
@@ -1902,7 +1652,7 @@ permalink: /
           </div>
 
           <!-- 6. Credit Card Fraud Detection -->
-          <div class="system-card" data-category="fintech">
+          <div class="system-card">
             <div class="system-card-top">
               <div class="system-category-tag">Financial Machine Learning</div>
               <h3 class="system-card-title">
@@ -1930,7 +1680,7 @@ permalink: /
           </div>
 
           <!-- 7. Facial Biometrics & Recognition CNN -->
-          <div class="system-card" data-category="cv">
+          <div class="system-card">
             <div class="system-card-top">
               <div class="system-category-tag">Computer Vision</div>
               <h3 class="system-card-title">
@@ -1972,7 +1722,6 @@ permalink: /
         <div class="skills-grid">
           <div class="skill-group">
             <div class="skill-heading">
-              <span class="skill-icon">🧠</span>
               <h3>LLMs &amp; NLP</h3>
             </div>
             <p class="skill-desc">
@@ -1990,7 +1739,6 @@ permalink: /
 
           <div class="skill-group">
             <div class="skill-heading">
-              <span class="skill-icon">🛡️</span>
               <h3>ML Security &amp; DevSecOps</h3>
             </div>
             <p class="skill-desc">
@@ -2007,7 +1755,6 @@ permalink: /
 
           <div class="skill-group">
             <div class="skill-heading">
-              <span class="skill-icon">⚡</span>
               <h3>Production MLOps</h3>
             </div>
             <p class="skill-desc">
@@ -2024,7 +1771,6 @@ permalink: /
 
           <div class="skill-group">
             <div class="skill-heading">
-              <span class="skill-icon">👁️</span>
               <h3>Machine Learning &amp; Computer Vision</h3>
             </div>
             <p class="skill-desc">
@@ -2041,7 +1787,6 @@ permalink: /
 
           <div class="skill-group">
             <div class="skill-heading">
-              <span class="skill-icon">💻</span>
               <h3>Programming &amp; Systems</h3>
             </div>
             <p class="skill-desc">
@@ -2059,7 +1804,6 @@ permalink: /
 
           <div class="skill-group">
             <div class="skill-heading">
-              <span class="skill-icon">🌐</span>
               <h3>Memberships &amp; Languages</h3>
             </div>
             <p class="skill-desc">
@@ -2151,7 +1895,7 @@ permalink: /
           </div>
           <div class="news-row">
             <span class="news-date">Jan 2026</span>
-            <span class="news-text">Won <strong>🏆 Best Paper Award</strong> at ICACA 2026 for research on LLM cryptographic key leakage under prompt injection.</span>
+            <span class="news-text">Won <strong>Best Paper Award</strong> at ICACA 2026 for research on LLM cryptographic key leakage under prompt injection.</span>
           </div>
           <div class="news-row">
             <span class="news-date">2026</span>
@@ -2182,11 +1926,6 @@ permalink: /
 
   </div>
 
-  <!-- Floating Back to Top Button -->
-  <button id="back-to-top" aria-label="Back to top">
-    <svg><use href="#icon-arrow-up"/></svg>
-  </button>
-
   <!-- Toast Notification element -->
   <div id="toast-notification" role="status" aria-live="polite"></div>
 
@@ -2200,11 +1939,14 @@ permalink: /
 
     function syncThemeUI() {
       const isDark = document.documentElement.classList.contains('dark-theme');
-      if (themeIcon) themeIcon.textContent = isDark ? '🌙' : '☀️';
+      const iconSvg = isDark 
+        ? '<svg class="theme-svg"><use href="#icon-moon"/></svg>' 
+        : '<svg class="theme-svg"><use href="#icon-sun"/></svg>';
+      if (themeIcon) themeIcon.innerHTML = iconSvg;
       if (themeLabel) themeLabel.textContent = isDark ? 'Dark Mode' : 'Light Mode';
       if (mobileThemeBtn) {
         const mobileIcon = mobileThemeBtn.querySelector('.theme-icon');
-        if (mobileIcon) mobileIcon.textContent = isDark ? '🌙' : '☀️';
+        if (mobileIcon) mobileIcon.innerHTML = iconSvg;
       }
     }
 
@@ -2218,33 +1960,7 @@ permalink: /
     if (mobileThemeBtn) mobileThemeBtn.addEventListener('click', toggleTheme);
     syncThemeUI();
 
-    // 2. Reading Progress Indicator & Back to Top visibility
-    const progressBar = document.getElementById('reading-progress');
-    const backToTopBtn = document.getElementById('back-to-top');
-
-    window.addEventListener('scroll', () => {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      
-      if (progressBar) progressBar.style.width = scrolled + '%';
-
-      if (backToTopBtn) {
-        if (scrollTop > 450) {
-          backToTopBtn.classList.add('visible');
-        } else {
-          backToTopBtn.classList.remove('visible');
-        }
-      }
-    }, { passive: true });
-
-    if (backToTopBtn) {
-      backToTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    }
-
-    // 3. Scrollspy for Active Navigation Highlight (Desktop & Mobile)
+    // 2. Scrollspy for Active Navigation Highlight (Desktop & Mobile)
     const sections = document.querySelectorAll('section[id]');
     const desktopLinks = document.querySelectorAll('.sidebar-nav a[href^="#"]');
     const mobileLinks = document.querySelectorAll('.mobile-nav-scroll a[href^="#"]');
@@ -2275,7 +1991,7 @@ permalink: /
       });
     }, { passive: true });
 
-    // 4. Secure Copy Email Handler with Toast Feedback
+    // 3. Secure Copy Email Handler with Toast Feedback
     const toast = document.getElementById('toast-notification');
     let toastTimeout = null;
 
@@ -2294,7 +2010,7 @@ permalink: /
         const email = btn.getAttribute('data-email') || 'raviprakashshrivastav7@gmail.com';
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(email).then(() => {
-            showToast('✓ Email copied to clipboard: ' + email);
+            showToast('Email copied to clipboard: ' + email);
           }).catch(() => {
             window.location.href = 'mailto:' + email;
           });
@@ -2304,32 +2020,7 @@ permalink: /
       });
     });
 
-    // 5. Applied Systems Category Filtering
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const systemCards = document.querySelectorAll('.system-card');
-
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        
-        const filter = btn.getAttribute('data-filter');
-        systemCards.forEach(card => {
-          if (filter === 'all') {
-            card.classList.remove('hidden');
-          } else {
-            const categories = card.getAttribute('data-category') || '';
-            if (categories.includes(filter)) {
-              card.classList.remove('hidden');
-            } else {
-              card.classList.add('hidden');
-            }
-          }
-        });
-      });
-    });
-
-    // 6. BibTeX Toggle
+    // 4. BibTeX Toggle
     function toggleBibtex(id) {
       const box = document.getElementById(id);
       if (!box) return;
@@ -2339,7 +2030,7 @@ permalink: /
         box.classList.add('show');
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(box.innerText).then(() => {
-            showToast('✓ BibTeX citation copied to clipboard!');
+            showToast('BibTeX citation copied to clipboard!');
           });
         }
       }
