@@ -15,14 +15,16 @@ permalink: /
   <!-- ==========================================
        SECURITY HEADERS & META POLICIES
        ========================================== -->
-  <!-- Content Security Policy: Whitelists only trusted sources for styles, fonts, and images; prevents clickjacking and XSS -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self';">
+  <!-- Content Security Policy: self-hosted fonts; no external font CDN needed -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none';">
   <!-- Referrer Policy: Never leak query parameters or private paths across origins -->
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <!-- Permissions Policy: Disables sensitive hardware APIs (camera, mic, geolocation, payment) -->
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()">
   <!-- MIME Sniffing Protection -->
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <!-- Anti-clickjacking (best-effort via meta; deploy behind Cloudflare for real X-Frame-Options: DENY header) -->
+  <meta http-equiv="X-Frame-Options" content="DENY">
 
   <!-- Open Graph / Social Cards -->
   <meta property="og:title" content="Ravi Prakash Srivastava — Software Engineer &amp; AI Researcher">
@@ -68,10 +70,8 @@ permalink: /
   }
   </script>
 
-  <!-- Editorial Google Fonts: Newsreader (Serif) + Plus Jakarta Sans / Inter + JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Self-hosted fonts (no external CDN — eliminates 3rd-party tracking and tightens CSP) -->
+  <link rel="stylesheet" href="/fonts/fonts.css">
 
   <style>
     /* ==========================================================================
@@ -1248,7 +1248,7 @@ permalink: /
           <span>LinkedIn</span>
         </a>
         <!-- Secure Copy Email Action (Protects against spambots) -->
-        <button class="sidebar-action-btn copy-email-btn" data-email="raviprakashshrivastav7@gmail.com" aria-label="Copy email address to clipboard">
+        <button class="sidebar-action-btn copy-email-btn" aria-label="Copy email address to clipboard">
           <svg><use href="#icon-email"/></svg>
           <span>Copy Email Address</span>
         </button>
@@ -1283,7 +1283,7 @@ permalink: /
         <div class="hero-links">
           <a href="/files/Ravi_Prakash_Srivastava_CV.pdf?v=3" target="_blank" rel="noopener noreferrer">Curriculum Vitae (PDF) ↗</a>
           <span class="hero-sep">&middot;</span>
-          <button class="hero-copy-email copy-email-btn" data-email="raviprakashshrivastav7@gmail.com" aria-label="Copy email address">Copy Email</button>
+          <button class="hero-copy-email copy-email-btn" aria-label="Copy email address">Copy Email</button>
           <span class="hero-sep">&middot;</span>
           <a href="https://scholar.google.com/citations?user=sElDRIMAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
           <span class="hero-sep">&middot;</span>
@@ -2000,7 +2000,9 @@ permalink: /
       });
     }, { passive: true });
 
-    // 3. Secure Copy Email Handler with Toast Feedback
+    // 3. Secure Copy Email Handler — email assembled at click time, never in HTML source
+    // Split to defeat simple scraper regex: user + domain stored separately, joined only on user action
+    const _eu = 'raviprakashshrivastav7', _ed = 'gmail.com';
     const toast = document.getElementById('toast-notification');
     let toastTimeout = null;
 
@@ -2016,10 +2018,10 @@ permalink: /
 
     document.querySelectorAll('.copy-email-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const email = btn.getAttribute('data-email') || 'raviprakashshrivastav7@gmail.com';
+        const email = _eu + '@' + _ed;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(email).then(() => {
-            showToast('Email copied to clipboard: ' + email);
+            showToast('Email copied: ' + email);
           }).catch(() => {
             window.location.href = 'mailto:' + email;
           });
