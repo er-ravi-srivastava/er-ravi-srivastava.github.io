@@ -17,7 +17,6 @@ permalink: /
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
-  <meta http-equiv="X-Frame-Options" content="DENY">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Ravi Prakash Srivastava — AI Researcher &amp; Software Engineer">
@@ -62,38 +61,53 @@ permalink: /
 
   <style>
     /* ==========================================================================
-       Academic Minimalist Design System (Jon Barron / Berkeley AI Style)
+       Modern Readable Academic & Engineering Portfolio
        ========================================================================== */
     :root {
-      --bg: #ffffff;
-      --bg-alt: #f8f9fa;
-      --text: #222222;
-      --text-muted: #555555;
-      --text-light: #777777;
-      --link: #1060a8;
-      --link-hover: #083c6c;
-      --border: #e8e8e8;
-      --award-bg: #eaf5ea;
-      --award-text: #1b6326;
-      --code-bg: #f5f6f8;
-      --max-width: 820px;
-      --font-sans: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --bg: #fcfcfd;
+      --surface: #ffffff;
+      --bg-alt: #f3f5f8;
+      --bg-hover: #eef2f7;
+      --text: #1a202c;
+      --text-muted: #4a5568;
+      --text-light: #5f6775;
+      --link: #0f5ca8;
+      --link-hover: #0a417a;
+      --accent-soft: rgba(15, 92, 168, 0.08);
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --award-bg: #e8f5ec;
+      --award-text: #166534;
+      --award-border: #bbf7d0;
+      --code-bg: #f6f8fa;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --max-width: 860px;
+      --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-serif: "Newsreader", Georgia, serif;
       --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
     }
 
     html.dark {
-      --bg: #0d1117;
-      --bg-alt: #161b22;
-      --text: #e6edf3;
-      --text-muted: #9ba5b0;
-      --text-light: #7d8590;
-      --link: #58a6ff;
-      --link-hover: #79c0ff;
-      --border: #30363d;
-      --award-bg: rgba(46, 160, 67, 0.15);
-      --award-text: #3fb950;
-      --code-bg: #161b22;
+      --bg: #0b0f17;
+      --surface: #111827;
+      --bg-alt: #161f30;
+      --bg-hover: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-light: #94a3b8;
+      --link: #60a5fa;
+      --link-hover: #93c5fd;
+      --accent-soft: rgba(96, 165, 250, 0.1);
+      --border: #243044;
+      --border-strong: #334155;
+      --award-bg: rgba(34, 197, 94, 0.14);
+      --award-text: #4ade80;
+      --award-border: rgba(74, 222, 128, 0.25);
+      --code-bg: #0f172a;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
 
     *, *::before, *::after {
@@ -102,53 +116,106 @@ permalink: /
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background: var(--bg);
       color: var(--text);
       font-family: var(--font-sans);
-      font-size: 15.5px;
-      line-height: 1.68;
+      font-size: 16px;
+      line-height: 1.72;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      padding-bottom: 5rem;
+    }
+
+    /* Sticky Top Navigation */
+    .top-nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(252, 252, 253, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    html.dark .top-nav-wrap {
+      background: rgba(11, 15, 23, 0.86);
+    }
+
+    .top-bar {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.7rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+    .nav-links a {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      white-space: nowrap;
       transition: background-color 0.15s ease, color 0.15s ease;
-      padding: 2.5rem 1.25rem 5rem;
+    }
+    .nav-links a:hover {
+      background: var(--bg-alt);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .theme-toggle {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
+    }
+    .theme-toggle:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--bg-alt);
     }
 
     .container {
       max-width: var(--max-width);
       margin: 0 auto;
-    }
-
-    /* Top utility bar */
-    .top-bar {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      margin-bottom: 2rem;
-    }
-
-    .theme-toggle {
-      background: none;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      cursor: pointer;
-      font-size: 0.85rem;
-      padding: 0.3rem 0.65rem;
-      border-radius: 4px;
-      font-family: inherit;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      transition: all 0.15s ease;
-    }
-    .theme-toggle:hover {
-      color: var(--text);
-      border-color: var(--text-muted);
+      padding: 2.5rem 1.5rem 0;
     }
 
     /* Links */
     a {
       color: var(--link);
       text-decoration: none;
+      transition: color 0.15s ease;
     }
     a:hover {
       text-decoration: underline;
@@ -161,12 +228,15 @@ permalink: /
       flex-direction: column-reverse;
       gap: 1.75rem;
       margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
     }
-    @media (min-width: 620px) {
+    @media (min-width: 640px) {
       .profile-header {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
+        gap: 2.25rem;
       }
     }
 
@@ -175,19 +245,20 @@ permalink: /
     }
 
     h1.name {
-      font-size: 1.95rem;
-      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: 2.15rem;
+      font-weight: 800;
       color: var(--text);
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-      margin-bottom: 0.35rem;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 0.45rem;
     }
 
     .title-tagline {
-      font-size: 0.98rem;
+      font-size: 1.04rem;
       color: var(--text-muted);
-      margin-bottom: 0.85rem;
-      line-height: 1.45;
+      margin-bottom: 1.1rem;
+      line-height: 1.5;
     }
     .title-tagline strong {
       color: var(--text);
@@ -197,40 +268,51 @@ permalink: /
     .quick-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem 0.65rem;
-      font-size: 0.92rem;
-      margin-top: 0.65rem;
+      gap: 0.5rem;
+      font-size: 0.875rem;
     }
     .quick-links a,
     .quick-links button {
-      color: var(--link);
-      background: none;
-      border: none;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
       cursor: pointer;
       font-size: inherit;
+      font-weight: 500;
       font-family: inherit;
-      padding: 0;
+      padding: 0.35rem 0.78rem;
+      border-radius: 999px;
       display: inline-flex;
       align-items: center;
+      gap: 0.38rem;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
     }
     .quick-links a:hover,
     .quick-links button:hover {
-      text-decoration: underline;
-      color: var(--link-hover);
+      text-decoration: none;
+      color: var(--link);
+      border-color: var(--link);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
     }
-    .sep {
-      color: var(--text-light);
-      user-select: none;
+    .quick-links svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      opacity: 0.8;
     }
 
     .avatar-frame {
-      width: 140px;
-      height: 140px;
+      width: 148px;
+      height: 148px;
       flex-shrink: 0;
       border-radius: 50%;
       overflow: hidden;
-      border: 1px solid var(--border);
+      border: 3px solid var(--surface);
+      outline: 1px solid var(--border);
       background: var(--bg-alt);
+      box-shadow: var(--shadow-md);
     }
     .avatar-frame img {
       width: 100%;
@@ -241,28 +323,46 @@ permalink: /
 
     /* Intro paragraph */
     .intro-text {
-      font-size: 1.02rem;
-      line-height: 1.7;
+      font-size: 1.03rem;
+      line-height: 1.75;
       color: var(--text);
-      margin-bottom: 2.25rem;
+      margin-bottom: 2.5rem;
     }
     .intro-text p {
-      margin-bottom: 0.85rem;
+      margin-bottom: 1rem;
     }
     .intro-text strong {
       font-weight: 600;
+      color: var(--text);
+    }
+    .phd-callout {
+      margin-top: 1.15rem;
+      padding: 0.85rem 1.15rem;
+      background: var(--bg-alt);
+      border-left: 3px solid var(--link);
+      border-radius: 0 8px 8px 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.06rem;
+      line-height: 1.6;
+      color: var(--text);
+      margin-bottom: 0;
     }
 
     /* Section Headings */
+    section {
+      scroll-margin-top: 4.5rem;
+    }
     h2.section-heading {
-      font-size: 1.25rem;
+      font-family: var(--font-display);
+      font-size: 1.32rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
       color: var(--text);
       border-bottom: 1px solid var(--border);
-      padding-bottom: 0.4rem;
-      margin-top: 2.5rem;
-      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      margin-top: 3rem;
+      margin-bottom: 1.35rem;
     }
 
     /* News items */
@@ -270,51 +370,72 @@ permalink: /
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
-      font-size: 0.93rem;
+      gap: 0.75rem;
+      font-size: 0.96rem;
     }
     .news-item {
       display: flex;
-      gap: 1rem;
+      gap: 0.95rem;
       align-items: baseline;
+    }
+    @media (max-width: 520px) {
+      .news-item {
+        flex-direction: column;
+        gap: 0.25rem;
+      }
     }
     .news-date {
       font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--text-light);
-      min-width: 72px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.5rem;
+      border-radius: 5px;
+      min-width: 84px;
+      text-align: center;
       flex-shrink: 0;
     }
     .news-content {
       color: var(--text-muted);
+      line-height: 1.6;
     }
     .news-content strong {
       color: var(--text);
       font-weight: 600;
     }
 
-    /* Publications List */
-    .pub-list {
+    /* Card-like clean items for Publications & Projects */
+    .pub-list,
+    .project-list {
       display: flex;
       flex-direction: column;
-      gap: 1.35rem;
+      gap: 1.15rem;
     }
 
-    .pub-item {
-      padding-bottom: 1.35rem;
-      border-bottom: 1px dashed var(--border);
+    .pub-item,
+    .project-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.3rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .pub-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
+    .pub-item:hover,
+    .project-item:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
     }
 
     .pub-title {
-      font-size: 1.02rem;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
       font-weight: 600;
       color: var(--text);
-      line-height: 1.4;
-      margin-bottom: 0.25rem;
+      line-height: 1.42;
+      margin-bottom: 0.35rem;
     }
     .pub-title a {
       color: var(--text);
@@ -325,9 +446,10 @@ permalink: /
     }
 
     .pub-authors {
-      font-size: 0.93rem;
+      font-size: 0.94rem;
       color: var(--text-muted);
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.25rem;
+      line-height: 1.5;
     }
     .pub-authors strong {
       color: var(--text);
@@ -335,10 +457,11 @@ permalink: /
     }
 
     .pub-venue {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-style: italic;
-      color: var(--text-muted);
-      margin-bottom: 0.35rem;
+      color: var(--text-light);
+      margin-bottom: 0.5rem;
+      line-height: 1.5;
     }
 
     .badge-award {
@@ -349,98 +472,126 @@ permalink: /
       font-weight: 600;
       color: var(--award-text);
       background: var(--award-bg);
-      padding: 0.1rem 0.45rem;
-      border-radius: 3px;
-      margin-left: 0.4rem;
+      border: 1px solid var(--award-border);
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      margin-left: 0.45rem;
       vertical-align: middle;
     }
 
     .pub-desc {
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
-      margin-bottom: 0.45rem;
-      line-height: 1.55;
+      margin-bottom: 0.75rem;
+      line-height: 1.62;
     }
 
-    .pub-links {
-      font-size: 0.85rem;
+    .pub-links,
+    .project-links {
+      font-size: 0.82rem;
       font-family: var(--font-sans);
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
     .pub-links a,
-    .pub-links button {
+    .pub-links button,
+    .project-links a {
       color: var(--link);
-      background: none;
-      border: none;
+      background: var(--accent-soft);
+      border: 1px solid transparent;
       cursor: pointer;
       font-size: inherit;
+      font-weight: 500;
       font-family: inherit;
-      padding: 0;
+      padding: 0.22rem 0.65rem;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.15s ease;
     }
     .pub-links a:hover,
-    .pub-links button:hover {
-      text-decoration: underline;
+    .pub-links button:hover,
+    .project-links a:hover {
+      text-decoration: none;
+      border-color: var(--link);
+      background: var(--bg-hover);
     }
 
     .bibtex-panel {
       display: none;
-      margin-top: 0.6rem;
-      padding: 0.65rem 0.85rem;
+      margin-top: 0.75rem;
+      padding: 0.85rem 1rem;
       background: var(--code-bg);
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: 8px;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
-      line-height: 1.45;
+      font-size: 0.8rem;
+      line-height: 1.55;
       color: var(--text-muted);
+      white-space: pre-wrap;
+      word-break: break-word;
       overflow-x: auto;
-      white-space: pre;
     }
     .bibtex-panel.show {
       display: block;
     }
 
     /* Projects / Systems List */
-    .project-list {
+    .project-head {
       display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-    }
-    .project-item {
-      padding-bottom: 1.15rem;
-      border-bottom: 1px dashed var(--border);
-    }
-    .project-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.45rem;
     }
     .project-title {
-      font-size: 0.98rem;
+      font-family: var(--font-display);
+      font-size: 1.04rem;
       font-weight: 600;
       color: var(--text);
-      margin-bottom: 0.2rem;
+      line-height: 1.4;
+    }
+    .project-title a {
+      color: var(--text);
+    }
+    .project-title a:hover {
+      color: var(--link);
     }
     .project-desc {
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
-      line-height: 1.55;
-      margin-bottom: 0.35rem;
+      line-height: 1.62;
+      margin-bottom: 0.75rem;
     }
     .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+    }
+    .tag-chip {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--text-light);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.52rem;
+      border-radius: 5px;
     }
 
     /* Experience & Education clean list */
     .timeline-list {
       display: flex;
       flex-direction: column;
-      gap: 1.15rem;
+      gap: 1.25rem;
     }
     .timeline-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.3rem;
+      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
     }
@@ -449,46 +600,68 @@ permalink: /
       justify-content: space-between;
       flex-wrap: wrap;
       align-items: baseline;
-      gap: 0.35rem;
+      gap: 0.35rem 1rem;
       margin-bottom: 0.25rem;
     }
     .timeline-title {
-      font-size: 0.98rem;
+      font-family: var(--font-display);
+      font-size: 1.04rem;
       font-weight: 600;
       color: var(--text);
     }
     .timeline-date {
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
+      font-weight: 500;
       color: var(--text-light);
     }
     .timeline-subtitle {
-      font-size: 0.9rem;
+      font-size: 0.94rem;
       color: var(--text-muted);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.55rem;
+    }
+    .timeline-subtitle strong {
+      color: var(--text);
+      font-weight: 600;
     }
     .timeline-bullets {
       list-style-type: disc;
       padding-left: 1.25rem;
-      font-size: 0.91rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
-      line-height: 1.55;
+      line-height: 1.62;
     }
     .timeline-bullets li {
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.35rem;
+    }
+    .timeline-bullets li:last-child {
+      margin-bottom: 0;
     }
 
-    /* Skills compact */
-    .skills-block {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
+    /* Skills grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .skill-label {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+    .skill-values {
       font-size: 0.93rem;
       color: var(--text-muted);
-    }
-    .skills-block strong {
-      color: var(--text);
-      font-weight: 600;
+      line-height: 1.55;
     }
 
     /* Footer */
@@ -496,7 +669,7 @@ permalink: /
       border-top: 1px solid var(--border);
       padding-top: 1.5rem;
       margin-top: 3.5rem;
-      font-size: 0.84rem;
+      font-size: 0.875rem;
       color: var(--text-light);
       display: flex;
       justify-content: space-between;
@@ -507,22 +680,25 @@ permalink: /
     /* Toast */
     #toast {
       position: fixed;
-      bottom: 1.5rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
+      top: 4rem;
+      right: 1.5rem;
+      transform: translateY(-10px);
       background: var(--text);
       color: var(--bg);
-      font-size: 0.84rem;
-      padding: 0.45rem 1rem;
-      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      box-shadow: var(--shadow-md);
       opacity: 0;
       pointer-events: none;
       transition: all 0.2s ease;
       z-index: 9999;
+      max-width: calc(100vw - 3rem);
     }
     #toast.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translateY(0);
     }
   </style>
 
@@ -538,15 +714,25 @@ permalink: /
 </head>
 <body>
 
-  <div class="container">
-
-    <!-- Top utility bar with theme switch -->
+  <!-- Sticky Top Navigation -->
+  <nav class="top-nav-wrap" aria-label="Primary navigation">
     <div class="top-bar">
+      <div class="nav-links">
+        <a href="#news">News</a>
+        <a href="#publications">Publications</a>
+        <a href="#systems">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+      </div>
       <button class="theme-toggle" id="theme-btn" aria-label="Toggle theme">
         <span id="theme-icon">◐</span>
         <span id="theme-label">Theme</span>
       </button>
     </div>
+  </nav>
+
+  <div class="container">
 
     <!-- Header profile intro -->
     <header class="profile-header">
@@ -557,17 +743,30 @@ permalink: /
         </p>
 
         <div class="quick-links">
-          <a href="/files/Ravi_Prakash_Srivastava_CV.pdf?v=4" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
-          <span class="sep">/</span>
-          <a href="https://scholar.google.com/citations?user=sElDRIMAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-          <span class="sep">/</span>
-          <a href="https://orcid.org/0009-0009-3255-8758" target="_blank" rel="noopener noreferrer">ORCID</a>
-          <span class="sep">/</span>
-          <a href="https://github.com/er-ravi-srivastava" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <span class="sep">/</span>
-          <a href="https://www.linkedin.com/in/ravi-prakash-sri/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <span class="sep">/</span>
-          <button class="email-btn" aria-label="Copy email address">Email</button>
+          <a href="/files/Ravi_Prakash_Srivastava_CV.pdf?v=4" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            CV (PDF)
+          </a>
+          <a href="https://scholar.google.com/citations?user=sElDRIMAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            Google Scholar
+          </a>
+          <a href="https://orcid.org/0009-0009-3255-8758" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 15V9"/><path d="M12 15V9h2.5a3 3 0 0 1 0 6H12z"/></svg>
+            ORCID
+          </a>
+          <a href="https://github.com/er-ravi-srivastava" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/ravi-prakash-sri/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+          <button class="email-btn" aria-label="Copy email address">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Email
+          </button>
         </div>
       </div>
 
@@ -579,18 +778,18 @@ permalink: /
     <!-- Bio Statement -->
     <div class="intro-text">
       <p>
-        I am a Software Engineer and AI Researcher working at the intersection of <strong>Web Security &amp; Privacy</strong>, <strong>Machine Learning</strong>, <strong>Static Application Security Testing (SAST)</strong>, <strong>Dynamic Application Security Testing (DAST)</strong>, and <strong>Large Language Models (LLMs)</strong>. Currently, I build security-focused ML pipeline infrastructure, observability, and threat-modeling frameworks at <strong>SS Software Solutions</strong> in Hyderabad.
+        I am a Software Engineer and AI Researcher working at the intersection of <strong>Web Security &amp; Privacy</strong>, Machine Learning, Static &amp; Dynamic Application Security Testing (SAST/DAST), and <strong>Large Language Models (LLMs)</strong>. Currently, I build security-focused ML pipeline infrastructure, observability, and threat-modeling frameworks at <strong>SS Software Solutions</strong> in Hyderabad.
       </p>
       <p>
-        I completed my Master of Technology in Data Science &amp; Artificial Intelligence at the <strong>Indian Institute of Information Technology (IIIT), Ranchi</strong> (CGPA: 8.79/10), supported by the national <strong>IETE Postgraduate Scholarship</strong>. My research investigates parameter-efficient fine-tuning (LoRA), catastrophic forgetting mitigation with Elastic Weight Consolidation (EWC), and adversarial prompt injection defenses against cryptographic secret leakage. I was awarded the <strong>Best Paper Award at ICACA 2026</strong>.
+        I completed my Master of Technology in Data Science &amp; Artificial Intelligence at the <strong>Indian Institute of Information Technology (IIIT), Ranchi</strong> (CGPA: 8.79/10), supported by the national IETE Postgraduate Scholarship. My research investigates parameter-efficient fine-tuning (LoRA), catastrophic forgetting mitigation with Elastic Weight Consolidation (EWC), and adversarial prompt injection defenses against cryptographic secret leakage. I was awarded the <strong>Best Paper Award at ICACA 2026</strong>.
       </p>
-      <p>
-        <em>I am actively seeking PhD opportunities to advance research in secure, robust, and reliable foundation model systems.</em>
+      <p class="phd-callout">
+        I am actively seeking PhD opportunities to advance research in secure, robust, and reliable foundation model systems.
       </p>
     </div>
 
     <!-- Recent News -->
-    <section>
+    <section id="news">
       <h2 class="section-heading">News</h2>
       <ul class="news-list">
         <li class="news-item">
@@ -621,7 +820,7 @@ permalink: /
     </section>
 
     <!-- Selected Publications -->
-    <section>
+    <section id="publications">
       <h2 class="section-heading">Publications</h2>
       <div class="pub-list">
 
@@ -641,8 +840,8 @@ permalink: /
             Demonstrates multi-turn context hijacking vectors leaking system prompts and cryptographic keys, proposing instruction hierarchy boundaries and input sanitization defenses.
           </p>
           <div class="pub-links">
-            <a href="/files/Best_Paper_Award.pdf" target="_blank" rel="noopener noreferrer">[Award Certificate]</a>
-            <button onclick="toggleBib('bib-icaca')">[BibTeX]</button>
+            <a href="/files/Best_Paper_Award.pdf" target="_blank" rel="noopener noreferrer">Award Certificate</a>
+            <button onclick="toggleBib('bib-icaca')">BibTeX</button>
           </div>
           <div class="bibtex-panel" id="bib-icaca">@inproceedings{srivastava2026adversarial,
   title={Adversarial Prompt Injection Attacks on Large Language Models: Cryptographic Key Leakage and Defense Strategies},
@@ -669,7 +868,7 @@ permalink: /
             Introduces targeted facial landmark sampling and temporal frame reduction to reduce inference overhead while preserving detection accuracy on synthetic video streams.
           </p>
           <div class="pub-links">
-            <button onclick="toggleBib('bib-deepfake')">[BibTeX]</button>
+            <button onclick="toggleBib('bib-deepfake')">BibTeX</button>
           </div>
           <div class="bibtex-panel" id="bib-deepfake">@inproceedings{sah2026deepfake,
   title={Deepfake Video Detection Using Face-Centric Processing and Frame Sampling},
@@ -695,7 +894,7 @@ permalink: /
             Combines Abstract Syntax Tree (AST) validation with LLM code analysis to catch syntax and logic flaws automatically while suppressing false positive hallucinations.
           </p>
           <div class="pub-links">
-            <button onclick="toggleBib('bib-codereview')">[BibTeX]</button>
+            <button onclick="toggleBib('bib-codereview')">BibTeX</button>
           </div>
           <div class="bibtex-panel" id="bib-codereview">@inproceedings{karri2026aipowered,
   title={AI-Powered Code Review Assistant: Eliminating LLM Pipeline Using AST-Enhanced Hallucination to Analyze Pull Requests Automatically},
@@ -721,8 +920,8 @@ permalink: /
             Multi-sensor edge perimeter intrusion detection system combining lightweight deep learning classification with resilience to adversarial environmental noise.
           </p>
           <div class="pub-links">
-            <a href="https://doi.org/10.1080/03772063.2025.2530182" target="_blank" rel="noopener noreferrer">[DOI]</a>
-            <button onclick="toggleBib('bib-iothits')">[BibTeX]</button>
+            <a href="https://doi.org/10.1080/03772063.2025.2530182" target="_blank" rel="noopener noreferrer">DOI</a>
+            <button onclick="toggleBib('bib-iothits')">BibTeX</button>
           </div>
           <div class="bibtex-panel" id="bib-iothits">@article{srivastava2025iothits,
   title={IoT-HITS: An IoT Based Human Intrusion Detection System for Border Region Using Deep Learning},
@@ -751,8 +950,8 @@ permalink: /
             Edge telematics hardware alert architecture using MEMS accelerometer vectors, GPS mapping, and GSM dispatch for automated collision severity classification.
           </p>
           <div class="pub-links">
-            <a href="https://doi.org/10.1080/03772063.2022.2043787" target="_blank" rel="noopener noreferrer">[DOI]</a>
-            <button onclick="toggleBib('bib-accident')">[BibTeX]</button>
+            <a href="https://doi.org/10.1080/03772063.2022.2043787" target="_blank" rel="noopener noreferrer">DOI</a>
+            <button onclick="toggleBib('bib-accident')">BibTeX</button>
           </div>
           <div class="bibtex-panel" id="bib-accident">@article{kumar2022smartcity,
   title={Smart City Vehicle Accident Monitoring and Detection System Using (MEMS, GSM, GPS) Raspberry Pi 4},
@@ -782,8 +981,8 @@ permalink: /
             Mitigates severe class imbalance in ophthalmic datasets using episodic meta-learning to improve diagnostic sensitivity across rare pathologies.
           </p>
           <div class="pub-links">
-            <a href="https://arxiv.org/abs/2512.04967" target="_blank" rel="noopener noreferrer">[arXiv]</a>
-            <button onclick="toggleBib('bib-retinal')">[BibTeX]</button>
+            <a href="https://arxiv.org/abs/2512.04967" target="_blank" rel="noopener noreferrer">arXiv</a>
+            <button onclick="toggleBib('bib-retinal')">BibTeX</button>
           </div>
           <div class="bibtex-panel" id="bib-retinal">@article{khale2025balanced,
   title={Balanced Few-Shot Episodic Learning for Accurate Retinal Disease Diagnosis},
@@ -797,71 +996,122 @@ permalink: /
     </section>
 
     <!-- Engineering & Systems -->
-    <section>
+    <section id="systems">
       <h2 class="section-heading">Systems &amp; Open Source</h2>
       <div class="project-list">
 
         <div class="project-item">
-          <div class="project-title">
-            <a href="https://llm-semantic-cache.streamlit.app/" target="_blank" rel="noopener noreferrer">LLM Semantic Cache &amp; Latency Router</a>
-            — <a href="https://llm-semantic-cache.streamlit.app/" target="_blank" rel="noopener noreferrer">[Live Demo]</a>
-            <a href="https://github.com/er-ravi-srivastava" target="_blank" rel="noopener noreferrer">[Code]</a>
+          <div class="project-head">
+            <div class="project-title">
+              <a href="https://llm-semantic-cache.streamlit.app/" target="_blank" rel="noopener noreferrer">LLM Semantic Cache &amp; Latency Router</a>
+            </div>
+            <div class="project-links">
+              <a href="https://llm-semantic-cache.streamlit.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+              <a href="https://github.com/er-ravi-srivastava" target="_blank" rel="noopener noreferrer">Code</a>
+            </div>
           </div>
           <p class="project-desc">
             High-throughput semantic caching layer routing natural language prompts via vector embeddings rather than rigid string matches, trimming API inference cost and latency by ~40%.
           </p>
-          <div class="project-tags">Python · Redis · Vector Embeddings · FastAPI · Streamlit</div>
+          <div class="project-tags">
+            <span class="tag-chip">Python</span>
+            <span class="tag-chip">Redis</span>
+            <span class="tag-chip">Vector Embeddings</span>
+            <span class="tag-chip">FastAPI</span>
+            <span class="tag-chip">Streamlit</span>
+          </div>
         </div>
 
         <div class="project-item">
-          <div class="project-title">
-            <a href="https://vulnerability-management-app.streamlit.app/" target="_blank" rel="noopener noreferrer">AI-Powered Vulnerability Management Platform (SAST + DAST)</a>
-            — <a href="https://vulnerability-management-app.streamlit.app/" target="_blank" rel="noopener noreferrer">[Live Demo]</a>
-            <a href="https://github.com/er-ravi-srivastava/vulnerability-management" target="_blank" rel="noopener noreferrer">[Code]</a>
+          <div class="project-head">
+            <div class="project-title">
+              <a href="https://vulnerability-management-app.streamlit.app/" target="_blank" rel="noopener noreferrer">AI-Powered Vulnerability Management Platform (SAST + DAST)</a>
+            </div>
+            <div class="project-links">
+              <a href="https://vulnerability-management-app.streamlit.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+              <a href="https://github.com/er-ravi-srivastava/vulnerability-management" target="_blank" rel="noopener noreferrer">Code</a>
+            </div>
           </div>
           <p class="project-desc">
             Vulnerability management platform integrating Static (SAST) and Dynamic (DAST) Application Security Testing for Web applications. Automated static code analysis with Semgrep for early detection of security vulnerabilities, and built an interactive Streamlit dashboard for real-time visualization, severity classification, and remediation recommendations.
           </p>
-          <div class="project-tags">Python · Streamlit · Docker · Semgrep · Bandit · OWASP Top 10 · SAST · DAST</div>
+          <div class="project-tags">
+            <span class="tag-chip">Python</span>
+            <span class="tag-chip">Streamlit</span>
+            <span class="tag-chip">Docker</span>
+            <span class="tag-chip">Semgrep</span>
+            <span class="tag-chip">Bandit</span>
+            <span class="tag-chip">OWASP Top 10</span>
+            <span class="tag-chip">SAST</span>
+            <span class="tag-chip">DAST</span>
+          </div>
         </div>
 
         <div class="project-item">
-          <div class="project-title">
-            <a href="https://github.com/er-ravi-srivastava/End-to-end-machine-learning-project-with-MLFlow" target="_blank" rel="noopener noreferrer">Production MLOps Pipeline &amp; Governance</a>
-            — <a href="https://github.com/er-ravi-srivastava/End-to-end-machine-learning-project-with-MLFlow" target="_blank" rel="noopener noreferrer">[Code]</a>
+          <div class="project-head">
+            <div class="project-title">
+              <a href="https://github.com/er-ravi-srivastava/End-to-end-machine-learning-project-with-MLFlow" target="_blank" rel="noopener noreferrer">Production MLOps Pipeline &amp; Governance</a>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/er-ravi-srivastava/End-to-end-machine-learning-project-with-MLFlow" target="_blank" rel="noopener noreferrer">Code</a>
+            </div>
           </div>
           <p class="project-desc">
             Standardized end-to-end machine learning infrastructure with MLflow experiment tracking, automated schema validation, containerization, and GitHub Actions CI/CD deployment.
           </p>
-          <div class="project-tags">Python · MLflow · Docker · GitHub Actions · Flask</div>
+          <div class="project-tags">
+            <span class="tag-chip">Python</span>
+            <span class="tag-chip">MLflow</span>
+            <span class="tag-chip">Docker</span>
+            <span class="tag-chip">GitHub Actions</span>
+            <span class="tag-chip">Flask</span>
+          </div>
         </div>
 
         <div class="project-item">
-          <div class="project-title">
-            Cross-Domain PEFT Summarizer (Master's Thesis)
+          <div class="project-head">
+            <div class="project-title">
+              Cross-Domain PEFT Summarizer (Master's Thesis)
+            </div>
           </div>
           <p class="project-desc">
             Adapts BART-large-CNN from news summarization to legal documents (BillSum) using LoRA combined with Elastic Weight Consolidation (EWC) to preserve pre-trained knowledge, fine-tuning under 1% (~2M parameters) of the model.
           </p>
-          <div class="project-tags">PyTorch · Hugging Face · Transformers · LoRA · EWC · Master's Thesis</div>
+          <div class="project-tags">
+            <span class="tag-chip">PyTorch</span>
+            <span class="tag-chip">Hugging Face</span>
+            <span class="tag-chip">Transformers</span>
+            <span class="tag-chip">LoRA</span>
+            <span class="tag-chip">EWC</span>
+            <span class="tag-chip">Master's Thesis</span>
+          </div>
         </div>
 
         <div class="project-item">
-          <div class="project-title">
-            <a href="https://github.com/er-ravi-srivastava/Credit-Card-Fraud-Detection" target="_blank" rel="noopener noreferrer">Credit Card Fraud Detection Engine</a>
-            — <a href="https://github.com/er-ravi-srivastava/Credit-Card-Fraud-Detection" target="_blank" rel="noopener noreferrer">[Code]</a>
+          <div class="project-head">
+            <div class="project-title">
+              <a href="https://github.com/er-ravi-srivastava/Credit-Card-Fraud-Detection" target="_blank" rel="noopener noreferrer">Credit Card Fraud Detection Engine</a>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/er-ravi-srivastava/Credit-Card-Fraud-Detection" target="_blank" rel="noopener noreferrer">Code</a>
+            </div>
           </div>
           <p class="project-desc">
             Financial anomaly detection pipeline benchmarked across ensemble classifiers handling extreme class imbalance via SMOTE, optimizing cost-sensitive precision-recall trade-offs.
           </p>
-          <div class="project-tags">Python · Scikit-learn · SMOTE · Random Forest</div>
+          <div class="project-tags">
+            <span class="tag-chip">Python</span>
+            <span class="tag-chip">Scikit-learn</span>
+            <span class="tag-chip">SMOTE</span>
+            <span class="tag-chip">Random Forest</span>
+          </div>
         </div>
 
       </div>
     </section>
 
     <!-- Professional Experience -->
-    <section>
+    <section id="experience">
       <h2 class="section-heading">Experience</h2>
       <div class="timeline-list">
 
@@ -894,7 +1144,7 @@ permalink: /
     </section>
 
     <!-- Education & Recognition -->
-    <section>
+    <section id="education">
       <h2 class="section-heading">Education</h2>
       <div class="timeline-list">
 
@@ -926,15 +1176,33 @@ permalink: /
     </section>
 
     <!-- Technical Skills -->
-    <section>
+    <section id="skills">
       <h2 class="section-heading">Technical Skills</h2>
-      <div class="skills-block">
-        <div><strong>Programming Languages:</strong> Python, C++, Java, JavaScript</div>
-        <div><strong>Security:</strong> Static Analysis, SAST + DAST, Dependency Scanning, STRIDE Threat Modeling, LLM Security, Prompt Injection</div>
-        <div><strong>LLMs &amp; NLP:</strong> LLMs, Transformers, PEFT (LoRA), Continual Learning (EWC), Text Summarization</div>
-        <div><strong>MLOps:</strong> MLflow, DVC, Docker, Git, GitHub Actions (CI/CD), Model Monitoring</div>
-        <div><strong>Systems:</strong> Linux / Unix, High-Performance Computing (HPC)</div>
-        <div><strong>Languages:</strong> English, Hindi</div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-label">Programming Languages</div>
+          <div class="skill-values">Python, C++, Java, JavaScript</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-label">Security</div>
+          <div class="skill-values">Static Analysis, SAST + DAST, Dependency Scanning, STRIDE Threat Modeling, LLM Security, Prompt Injection</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-label">LLMs &amp; NLP</div>
+          <div class="skill-values">LLMs, Transformers, PEFT (LoRA), Continual Learning (EWC), Text Summarization</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-label">MLOps</div>
+          <div class="skill-values">MLflow, DVC, Docker, Git, GitHub Actions (CI/CD), Model Monitoring</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-label">Systems</div>
+          <div class="skill-values">Linux / Unix, High-Performance Computing (HPC)</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-label">Languages</div>
+          <div class="skill-values">English, Hindi</div>
+        </div>
       </div>
     </section>
 
