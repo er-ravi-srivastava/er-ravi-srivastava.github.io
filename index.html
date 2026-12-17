@@ -1,959 +1,380 @@
----
-layout: null
-permalink: /
----
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ravi Prakash Srivastava — AI Researcher &amp; Software Engineer</title>
-  <meta name="description" content="Ravi Prakash Srivastava — AI Researcher & Software Engineer specializing in Trustworthy AI, Adversarial LLM Security, and Production DevSecOps.">
-  <meta name="author" content="Ravi Prakash Srivastava">
-  <link rel="canonical" href="https://er-ravi-srivastava.github.io/">
-
-  <!-- Strict Content Security Policy (Self-hosted assets only) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none';">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
-  <meta http-equiv="X-Content-Type-Options" content="nosniff">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Ravi Prakash Srivastava — AI Researcher &amp; Software Engineer">
-  <meta property="og:description" content="AI Researcher and Software Engineer specializing in Trustworthy AI, Adversarial Machine Learning, and Production DevSecOps.">
-  <meta property="og:type" content="profile">
-  <meta property="og:url" content="https://er-ravi-srivastava.github.io/">
-  <meta property="og:image" content="https://er-ravi-srivastava.github.io/images/ravi.png">
-
-  <!-- Structured Data (JSON-LD) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Ravi Prakash Srivastava",
-    "jobTitle": "Software Engineer & AI Researcher",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "SS Software Solutions LLC"
-    },
-    "alumniOf": [
-      {
-        "@type": "CollegeOrUniversity",
-        "name": "Indian Institute of Information Technology (IIIT) Ranchi"
-      },
-      {
-        "@type": "CollegeOrUniversity",
-        "name": "North-Eastern Hill University (NEHU) Shillong"
-      }
-    ],
-    "url": "https://er-ravi-srivastava.github.io/",
-    "sameAs": [
-      "https://scholar.google.com/citations?user=sElDRIMAAAAJ&hl=en",
-      "https://orcid.org/0009-0009-3255-8758",
-      "https://github.com/er-ravi-srivastava",
-      "https://www.linkedin.com/in/ravi-prakash-sri/"
-    ]
-  }
-  </script>
-
-  <!-- Self-hosted Fonts -->
-  <link rel="stylesheet" href="/fonts/fonts.css">
-
-  <style>
-    /* ==========================================================================
-       Modern Readable Academic & Engineering Portfolio
-       ========================================================================== */
-    :root {
-      --bg: #fcfcfd;
-      --surface: #ffffff;
-      --bg-alt: #f3f5f8;
-      --bg-hover: #eef2f7;
-      --text: #1a202c;
-      --text-muted: #4a5568;
-      --text-light: #5f6775;
-      --link: #0f5ca8;
-      --link-hover: #0a417a;
-      --accent-soft: rgba(15, 92, 168, 0.08);
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --award-bg: #e8f5ec;
-      --award-text: #166534;
-      --award-border: #bbf7d0;
-      --code-bg: #f6f8fa;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06);
-      --max-width: 860px;
-      --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-serif: "Newsreader", Georgia, serif;
-      --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-    }
-
-    html.dark {
-      --bg: #0b0f17;
-      --surface: #111827;
-      --bg-alt: #161f30;
-      --bg-hover: #1e293b;
-      --text: #f1f5f9;
-      --text-muted: #cbd5e1;
-      --text-light: #94a3b8;
-      --link: #60a5fa;
-      --link-hover: #93c5fd;
-      --accent-soft: rgba(96, 165, 250, 0.1);
-      --border: #243044;
-      --border-strong: #334155;
-      --award-bg: rgba(34, 197, 94, 0.14);
-      --award-text: #4ade80;
-      --award-border: rgba(74, 222, 128, 0.25);
-      --code-bg: #0f172a;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.72;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      transition: background-color 0.2s ease, color 0.2s ease;
-      padding-bottom: 5rem;
-    }
-
-    /* Sticky Top Navigation */
-    .top-nav-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(252, 252, 253, 0.86);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-    html.dark .top-nav-wrap {
-      background: rgba(11, 15, 23, 0.86);
-    }
-
-    .top-bar {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0.7rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .nav-links::-webkit-scrollbar {
-      display: none;
-    }
-    .nav-links a {
-      font-family: var(--font-sans);
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      padding: 0.3rem 0.6rem;
-      border-radius: 6px;
-      white-space: nowrap;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-    .nav-links a:hover {
-      background: var(--bg-alt);
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .theme-toggle {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      cursor: pointer;
-      font-size: 0.84rem;
-      font-weight: 500;
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-      font-family: inherit;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      flex-shrink: 0;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.15s ease;
-    }
-    .theme-toggle:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
-      background: var(--bg-alt);
-    }
-
-    .container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 2.5rem 1.5rem 0;
-    }
-
-    /* Links */
-    a {
-      color: var(--link);
-      text-decoration: none;
-      transition: color 0.15s ease;
-    }
-    a:hover {
-      text-decoration: underline;
-      color: var(--link-hover);
-    }
-
-    /* Profile Header */
-    .profile-header {
-      display: flex;
-      flex-direction: column-reverse;
-      gap: 1.75rem;
-      margin-bottom: 2rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid var(--border);
-    }
-    @media (min-width: 640px) {
-      .profile-header {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: 2.25rem;
-      }
-    }
-
-    .profile-bio {
-      flex: 1;
-    }
-
-    h1.name {
-      font-family: var(--font-display);
-      font-size: 2.15rem;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-      margin-bottom: 0.45rem;
-    }
-
-    .title-tagline {
-      font-size: 1.04rem;
-      color: var(--text-muted);
-      margin-bottom: 1.1rem;
-      line-height: 1.5;
-    }
-    .title-tagline strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .quick-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      font-size: 0.875rem;
-    }
-    .quick-links a,
-    .quick-links button {
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      font-size: inherit;
-      font-weight: 500;
-      font-family: inherit;
-      padding: 0.35rem 0.78rem;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.38rem;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.15s ease;
-    }
-    .quick-links a:hover,
-    .quick-links button:hover {
-      text-decoration: none;
-      color: var(--link);
-      border-color: var(--link);
-      background: var(--accent-soft);
-      transform: translateY(-1px);
-    }
-    .quick-links svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
-      opacity: 0.8;
-    }
-
-    .avatar-frame {
-      width: 148px;
-      height: 148px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 3px solid var(--surface);
-      outline: 1px solid var(--border);
-      background: var(--bg-alt);
-      box-shadow: var(--shadow-md);
-    }
-    .avatar-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Intro paragraph */
-    .intro-text {
-      font-size: 1.03rem;
-      line-height: 1.75;
-      color: var(--text);
-      margin-bottom: 2.5rem;
-    }
-    .intro-text p {
-      margin-bottom: 1rem;
-    }
-    .intro-text strong {
-      font-weight: 600;
-      color: var(--text);
-    }
-    .phd-callout {
-      margin-top: 1.15rem;
-      padding: 0.85rem 1.15rem;
-      background: var(--bg-alt);
-      border-left: 3px solid var(--link);
-      border-radius: 0 8px 8px 0;
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.06rem;
-      line-height: 1.6;
-      color: var(--text);
-      margin-bottom: 0;
-    }
-
-    /* Section Headings */
-    section {
-      scroll-margin-top: 4.5rem;
-    }
-    h2.section-heading {
-      font-family: var(--font-display);
-      font-size: 1.32rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      color: var(--text);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.5rem;
-      margin-top: 3rem;
-      margin-bottom: 1.35rem;
-    }
-
-    /* News items */
-    .news-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      font-size: 0.96rem;
-    }
-    .news-item {
-      display: flex;
-      gap: 0.95rem;
-      align-items: baseline;
-    }
-    @media (max-width: 520px) {
-      .news-item {
-        flex-direction: column;
-        gap: 0.25rem;
-      }
-    }
-    .news-date {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      padding: 0.12rem 0.5rem;
-      border-radius: 5px;
-      min-width: 84px;
-      text-align: center;
-      flex-shrink: 0;
-    }
-    .news-content {
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-    .news-content strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    /* Card-like clean items for Publications & Projects */
-    .pub-list,
-    .project-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-    }
-
-    .pub-item,
-    .project-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.15rem 1.3rem;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .pub-item:hover,
-    .project-item:hover {
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-md);
-    }
-
-    .pub-title {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.42;
-      margin-bottom: 0.35rem;
-    }
-    .pub-title a {
-      color: var(--text);
-    }
-    .pub-title a:hover {
-      color: var(--link);
-      text-decoration: underline;
-    }
-
-    .pub-authors {
-      font-size: 0.94rem;
-      color: var(--text-muted);
-      margin-bottom: 0.25rem;
-      line-height: 1.5;
-    }
-    .pub-authors strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .pub-venue {
-      font-size: 0.92rem;
-      font-style: italic;
-      color: var(--text-light);
-      margin-bottom: 0.5rem;
-      line-height: 1.5;
-    }
-
-    .badge-award {
-      display: inline-block;
-      font-style: normal;
-      font-family: var(--font-sans);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--award-text);
-      background: var(--award-bg);
-      border: 1px solid var(--award-border);
-      padding: 0.12rem 0.55rem;
-      border-radius: 999px;
-      margin-left: 0.45rem;
-      vertical-align: middle;
-    }
-
-    .pub-desc {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      margin-bottom: 0.75rem;
-      line-height: 1.62;
-    }
-
-    .pub-links,
-    .project-links {
-      font-size: 0.82rem;
-      font-family: var(--font-sans);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-    .pub-links a,
-    .pub-links button,
-    .project-links a {
-      color: var(--link);
-      background: var(--accent-soft);
-      border: 1px solid transparent;
-      cursor: pointer;
-      font-size: inherit;
-      font-weight: 500;
-      font-family: inherit;
-      padding: 0.22rem 0.65rem;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      transition: all 0.15s ease;
-    }
-    .pub-links a:hover,
-    .pub-links button:hover,
-    .project-links a:hover {
-      text-decoration: none;
-      border-color: var(--link);
-      background: var(--bg-hover);
-    }
-
-    .bibtex-panel {
-      display: none;
-      margin-top: 0.75rem;
-      padding: 0.85rem 1rem;
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      line-height: 1.55;
-      color: var(--text-muted);
-      white-space: pre-wrap;
-      word-break: break-word;
-      overflow-x: auto;
-    }
-    .bibtex-panel.show {
-      display: block;
-    }
-
-    /* Projects / Systems List */
-    .project-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 0.5rem 1rem;
-      margin-bottom: 0.45rem;
-    }
-    .project-title {
-      font-family: var(--font-display);
-      font-size: 1.04rem;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.4;
-    }
-    .project-title a {
-      color: var(--text);
-    }
-    .project-title a:hover {
-      color: var(--link);
-    }
-    .project-desc {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      line-height: 1.62;
-      margin-bottom: 0.75rem;
-    }
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.38rem;
-    }
-    .tag-chip {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      padding: 0.15rem 0.52rem;
-      border-radius: 5px;
-    }
-
-    /* Experience & Education clean list */
-    .timeline-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-    .timeline-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.15rem 1.3rem;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-    }
-    .timeline-head {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.35rem 1rem;
-      margin-bottom: 0.25rem;
-    }
-    .timeline-title {
-      font-family: var(--font-display);
-      font-size: 1.04rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .timeline-date {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--text-light);
-    }
-    .timeline-subtitle {
-      font-size: 0.94rem;
-      color: var(--text-muted);
-      margin-bottom: 0.55rem;
-    }
-    .timeline-subtitle strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-    .timeline-bullets {
-      list-style-type: disc;
-      padding-left: 1.25rem;
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      line-height: 1.62;
-    }
-    .timeline-bullets li {
-      margin-bottom: 0.35rem;
-    }
-    .timeline-bullets li:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Skills grid */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 0.85rem;
-    }
-    .skill-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.9rem 1.1rem;
-      box-shadow: var(--shadow-sm);
-    }
-    .skill-label {
-      font-family: var(--font-display);
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.25rem;
-    }
-    .skill-values {
-      font-size: 0.93rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1.5rem;
-      margin-top: 3.5rem;
-      font-size: 0.875rem;
-      color: var(--text-light);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    /* Toast */
-    #toast {
-      position: fixed;
-      top: 4rem;
-      right: 1.5rem;
-      transform: translateY(-10px);
-      background: var(--text);
-      color: var(--bg);
-      font-size: 0.85rem;
-      font-weight: 500;
-      padding: 0.55rem 1rem;
-      border-radius: 8px;
-      box-shadow: var(--shadow-md);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 9999;
-      max-width: calc(100vw - 3rem);
-    }
-    #toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  </style>
-
+  <meta name="description" content="Ravi Prakash Srivastava — Software Engineer at SS Software Solutions LLC and M.Tech (Data Science & AI) graduate from IIIT Ranchi. Research in Trustworthy AI, LLM Security, Parameter-Efficient Adaptation, and MLOps." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
-    // Theme initialization before render to avoid flash
-    (function() {
-      const saved = localStorage.getItem('site-theme');
-      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark');
-      }
+    (function () {
+      try {
+        var saved = localStorage.getItem("site-theme");
+        if (saved === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
     })();
   </script>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Scroll progress indicator -->
+  <div id="progress" aria-hidden="true"></div>
 
-  <!-- Sticky Top Navigation -->
-  <nav class="top-nav-wrap" aria-label="Primary navigation">
-    <div class="top-bar">
-      <div class="nav-links">
-        <a href="#news">News</a>
-        <a href="#publications">Publications</a>
-        <a href="#systems">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#education">Education</a>
-        <a href="#skills">Skills</a>
+  <!-- Sticky Glass Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">Ravi Prakash Srivastava</a>
+      <div class="header-right">
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="#about">About</a>
+          <a href="#research">Research</a>
+          <a href="#news">News</a>
+          <a href="#publications">Publications</a>
+          <a href="#projects">Projects</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark/light mode">
+          <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span class="theme-label">Dark</span>
+        </button>
       </div>
-      <button class="theme-toggle" id="theme-btn" aria-label="Toggle theme">
-        <span id="theme-icon">◐</span>
-        <span id="theme-label">Theme</span>
-      </button>
     </div>
-  </nav>
+  </header>
 
-  <div class="container">
-
-    <!-- Header profile intro -->
-    <header class="profile-header">
-      <div class="profile-bio">
-        <h1 class="name">Ravi Prakash Srivastava</h1>
-        <p class="title-tagline">
-          Software Engineer at <strong>SS Software Solutions LLC, USA</strong> · M.Tech in <strong>Data Science &amp; AI</strong> (IIIT Ranchi)
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="typing" data-typing="Ravi Prakash Srivastava">Ravi Prakash Srivastava</h1>
+        <p class="subtitle">
+          Software Engineer at <a href="#about">SS Software Solutions LLC</a> · M.Tech in Data Science &amp; AI, <a href="#about">IIIT Ranchi</a>.
         </p>
 
-        <div class="quick-links">
-          <a href="/files/Ravi_Prakash_Srivastava_CV.pdf?v=4" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            CV (PDF)
+        <div class="cta" role="list" aria-label="Profile links">
+          <a class="btn primary" href="mailto:raviprakashshrivastav7@gmail.com" role="listitem">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>Email</span>
           </a>
-          <a href="https://scholar.google.com/citations?user=sElDRIMAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            Google Scholar
+          <a class="btn scholar" href="https://scholar.google.com/citations?user=sElDRIMAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" role="listitem">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <span>Scholar</span>
           </a>
-          <a href="https://orcid.org/0009-0009-3255-8758" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 15V9"/><path d="M12 15V9h2.5a3 3 0 0 1 0 6H12z"/></svg>
-            ORCID
+          <a class="btn resume" href="files/Ravi_Prakash_Srivastava_CV.pdf" target="_blank" rel="noopener noreferrer" role="listitem">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>CV</span>
           </a>
-          <a href="https://github.com/er-ravi-srivastava" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            GitHub
+          <a class="btn orcid" href="https://orcid.org/0009-0009-3255-8758" target="_blank" rel="noopener noreferrer" role="listitem">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 15V9"/><path d="M12 15V9h2.5a3 3 0 0 1 0 6H12z"/></svg>
+            <span>ORCID</span>
           </a>
-          <a href="https://www.linkedin.com/in/ravi-prakash-sri/" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            LinkedIn
+          <a class="btn linkedin" href="https://www.linkedin.com/in/ravi-prakash-sri/" target="_blank" rel="noopener noreferrer" role="listitem">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            <span>LinkedIn</span>
           </a>
-          <button class="email-btn" aria-label="Copy email address">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            Email
-          </button>
+          <a class="btn github" href="https://github.com/er-ravi-srivastava" target="_blank" rel="noopener noreferrer" role="listitem">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            <span>GitHub</span>
+          </a>
         </div>
       </div>
 
-      <div class="avatar-frame">
-        <img src="/images/picture_resized.png?v=5" alt="Ravi Prakash Srivastava" onerror="this.src='/images/ravi.png'">
+      <div class="portrait-wrap">
+        <img class="portrait" src="assets/ravi.png" alt="Portrait of Ravi Prakash Srivastava" width="200" height="200" />
       </div>
-    </header>
-
-    <!-- Bio Statement -->
-    <div class="intro-text">
-      <p>
-        I am a Software Engineer and AI Researcher working at the intersection of <strong>Web Security &amp; Privacy</strong>, Machine Learning, Static &amp; Dynamic Application Security Testing (SAST/DAST), and <strong>Large Language Models (LLMs)</strong>. Currently, I build security-focused ML pipeline infrastructure, observability, and threat-modeling frameworks at <strong>SS Software Solutions LLC, USA</strong>.
-      </p>
-      <p>
-        I completed my Master of Technology in Data Science &amp; Artificial Intelligence at the <strong>Indian Institute of Information Technology (IIIT), Ranchi</strong> (CGPA: 8.79/10), supported by the national <a href="/files/IETE_Postgraduate_Scholarship.pdf" target="_blank" rel="noopener noreferrer">IETE Postgraduate Scholarship</a>. My research investigates parameter-efficient fine-tuning (LoRA), catastrophic forgetting mitigation with Elastic Weight Consolidation (EWC), and adversarial prompt injection defenses against cryptographic secret leakage. I was awarded the <a href="/files/Best_Paper_Award.pdf" target="_blank" rel="noopener noreferrer"><strong>Best Paper Award at ICACA 2026</strong></a>.
-      </p>
-      <p class="phd-callout">
-        I am actively seeking PhD opportunities to advance research in secure, robust, and reliable foundation model systems.
-      </p>
-    </div>
-
-    <!-- Recent News -->
-    <section id="news">
-      <h2 class="section-heading">News</h2>
-      <ul class="news-list">
-        <li class="news-item">
-          <span class="news-date">Apr 2026</span>
-          <span class="news-content">Served as Peer Reviewer for <strong>ICICST 2026</strong> (NIT Jalandhar) — <a href="/files/Reviewer_Ravi_Prakash_Srivastava.pdf" target="_blank" rel="noopener noreferrer">Certificate</a>.</span>
-        </li>
-        <li class="news-item">
-          <span class="news-date">Mar 2026</span>
-          <span class="news-content">Joined <strong>SS Software Solutions LLC, USA</strong> as Software Engineer focusing on ML infrastructure and governance.</span>
-        </li>
-        <li class="news-item">
-          <span class="news-date">Jan 2026</span>
-          <span class="news-content">Received <a href="/files/Best_Paper_Award.pdf" target="_blank" rel="noopener noreferrer"><strong>Best Paper Award</strong></a> at ICACA 2026 for research on LLM cryptographic key leakage under prompt injection.</span>
-        </li>
-        <li class="news-item">
-          <span class="news-date">2026</span>
-          <span class="news-content">Paper on <em>AST-Enhanced Code Review Assistants</em> accepted in <strong>Springer Nature</strong> (LNNS).</span>
-        </li>
-        <li class="news-item">
-          <span class="news-date">Jul 2025</span>
-          <span class="news-content"><em>IoT-HITS</em> paper published in <strong>IETE Journal of Research</strong> (Taylor &amp; Francis).</span>
-        </li>
-        <li class="news-item">
-          <span class="news-date">Mar 2022</span>
-          <span class="news-content"><em>Smart City Accident Monitoring</em> published in <strong>IETE Journal of Research</strong> (Taylor &amp; Francis).</span>
-        </li>
-      </ul>
     </section>
 
-    <!-- Selected Publications -->
-    <section id="publications">
-      <h2 class="section-heading">Publications</h2>
+    <!-- About -->
+    <section id="about" class="about section reveal">
+      <h2 class="section-title">About</h2>
+      <p>
+        I am a Software Engineer and AI Researcher at <a href="https://github.com/er-ravi-srivastava" target="_blank" rel="noopener noreferrer">SS Software Solutions LLC</a> (Hyderabad, India), where I build security-focused ML pipeline infrastructure—drift detection, JSON-schema telemetry, MLflow/DVC model versioning, STRIDE threat modeling, and automated SAST/dependency gates in GitHub Actions.
+      </p>
+      <p>
+        I completed my M.Tech. in Data Science &amp; Artificial Intelligence at the <strong>Indian Institute of Information Technology (IIIT), Ranchi</strong> (2024–2026, CGPA: 8.79/10), supported by the national <a href="files/IETE_Postgraduate_Scholarship.pdf" target="_blank" rel="noopener noreferrer">IETE Postgraduate Scholarship</a>. Advised by Dr. Kirti Kumari, my thesis studied parameter-efficient cross-domain adaptation of transformer models using LoRA and Elastic Weight Consolidation (EWC).
+      </p>
+      <p>
+        Previously, I earned my B.Tech. in Information Technology from <strong>North-Eastern Hill University (NEHU), Shillong</strong> (2018–2022, CGPA: 7.85/10), became an Associate Member (<strong>AMIETE</strong>) of IETE, and interned as a Machine Learning Intern at <strong>C-DAC</strong> (Government of India, Hyderabad).
+      </p>
+      <p>
+        My research has been published in <em>IETE Journal of Research</em> (Taylor &amp; Francis) and Springer Nature LNNS, receiving the <a href="files/Best_Paper_Award.pdf" target="_blank" rel="noopener noreferrer">Best Paper Award at ICACA 2026</a>. I am actively seeking Ph.D. opportunities in trustworthy, secure, and reliable foundation and world models.
+      </p>
+    </section>
+
+    <!-- Research -->
+    <section id="research" class="section reveal">
+      <h2 class="section-title">Research</h2>
+      <p>
+        My research lies at the intersection of <strong>Trustworthy AI</strong>, <strong>LLM &amp; Application Security</strong>, and <strong>Safe Continual Adaptation</strong>. On the security side, I study multi-turn adversarial prompt injection defenses and AST-grounded LLM code security review (SAST/DAST). On the adaptation side, I investigate how LoRA combined with Fisher-information Elastic Weight Consolidation prevents catastrophic forgetting across domains. Looking ahead to my Ph.D., I aim to extend these guarantees to <strong>Large World Models</strong>—building dynamics-preserving adaptation regularizers, long-horizon rollout drift detectors, and deployment-grounded evaluations for real-world environments.
+      </p>
+    </section>
+
+    <!-- News -->
+    <section id="news" class="section reveal">
+      <h2 class="section-title">News</h2>
+      <div class="timeline-shell">
+        <ul class="timeline" aria-label="Recent news and updates">
+          <li>
+            <time datetime="2026-12">Dec 2026</time>
+            <span>Released reproducible open-source pipelines for <a href="https://github.com/er-ravi-srivastava/LLM-ELL" target="_blank" rel="noopener noreferrer">LLM-ELL</a> (<em>Phys. Rev. E</em>) and <a href="https://github.com/er-ravi-srivastava/physics-olympiad-llm-evaluation" target="_blank" rel="noopener noreferrer">Physics Olympiad LLM Evaluation</a> (<em>PRPER</em>) on GitHub.</span>
+          </li>
+          <li>
+            <time datetime="2026-05">May 2026</time>
+            <span>Defended M.Tech. thesis <em>Cross-Domain Text Summarization using Transformer Models</em> at IIIT Ranchi (CGPA: 8.79/10).</span>
+          </li>
+          <li>
+            <time datetime="2026-04">Apr 2026</time>
+            <span>Served as Peer Reviewer for <strong>ICICST 2026</strong> at NIT Jalandhar (<a href="files/Reviewer_Ravi_Prakash_Srivastava.pdf" target="_blank" rel="noopener noreferrer">Certificate</a>).</span>
+          </li>
+          <li>
+            <time datetime="2026-03">Mar 2026</time>
+            <span>Joined <strong>SS Software Solutions LLC</strong> as Software Engineer working on ML observability, drift detection, and DevSecOps security controls.</span>
+          </li>
+          <li>
+            <time datetime="2026-03">Mar 2026</time>
+            <span>Won the <strong class="highlight-award">Best Paper Award</strong> at <strong>ICACA 2026</strong> (Springer Nature LNNS) for our paper on cryptographic key leakage under prompt injection (<a href="files/Best_Paper_Award.pdf" target="_blank" rel="noopener noreferrer">Certificate</a>).</span>
+          </li>
+          <li>
+            <time datetime="2026-01">2026</time>
+            <span>Paper on <em>AST-Enhanced LLM Pipeline for Pull Request Security Review</em> accepted at <strong>ICNSBT 2026</strong> (Springer Nature LNNS).</span>
+          </li>
+          <li>
+            <time datetime="2025-12">Dec 2025</time>
+            <span>Preprint <em>Balanced Few-Shot Episodic Learning for Accurate Retinal Disease Diagnosis</em> posted on <a href="https://arxiv.org/abs/2512.04967" target="_blank" rel="noopener noreferrer">arXiv:2512.04967</a>.</span>
+          </li>
+          <li>
+            <time datetime="2025-07">Jul 2025</time>
+            <span><em>IoT-HITS</em> border intrusion detection paper published in <strong>IETE Journal of Research</strong> (<a href="https://doi.org/10.1080/03772063.2025.2530182" target="_blank" rel="noopener noreferrer">DOI</a>).</span>
+          </li>
+          <li>
+            <time datetime="2024-08">2024</time>
+            <span>Awarded the national <a href="files/IETE_Postgraduate_Scholarship.pdf" target="_blank" rel="noopener noreferrer">IETE Postgraduate Scholarship (2024–2026)</a> for Master's studies at IIIT Ranchi.</span>
+          </li>
+          <li>
+            <time datetime="2022-08">Aug 2022</time>
+            <span>Started Machine Learning Internship at <strong>C-DAC</strong> (Government of India), Hyderabad.</span>
+          </li>
+          <li>
+            <time datetime="2022-03">Mar 2022</time>
+            <span><em>Smart City Vehicle Accident Monitoring</em> published in <strong>IETE Journal of Research</strong> (<a href="https://doi.org/10.1080/03772063.2022.2043787" target="_blank" rel="noopener noreferrer">DOI</a>).</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Publications -->
+    <section id="publications" class="section reveal">
+      <h2 class="section-title">Publications &amp; Manuscripts</h2>
       <div class="pub-list">
 
-        <!-- 1. Prompt Injection (Best Paper) -->
-        <article class="pub-item">
-          <div class="pub-title">
-            Adversarial Prompt Injection Attacks on Large Language Models: Cryptographic Key Leakage and Defense Strategies
+        <article class="pub-card reveal">
+          <div class="pub-thumb">
+            <img src="assets/pub-prompt.png" alt="Adversarial multi-turn prompt injection and defense pipeline" loading="lazy" />
           </div>
-          <div class="pub-authors">
-            <strong>Ravi Prakash Srivastava</strong>, Sourabh Sah, Kirti Kumari, Pavan Vovveti, Md. Shah Fahad
-          </div>
-          <div class="pub-venue">
-            Proceedings of the International Conference on Advances in Computing and Applications (ICACA 2026), Springer Nature LNNS [In press]
-            <span class="badge-award">Best Paper Award</span>
-          </div>
-          <p class="pub-desc">
-            Demonstrates multi-turn context hijacking vectors leaking system prompts and cryptographic keys, proposing instruction hierarchy boundaries and input sanitization defenses.
-          </p>
-          <div class="pub-links">
-            <a href="/files/Best_Paper_Award.pdf" target="_blank" rel="noopener noreferrer">Award Certificate</a>
-            <button onclick="toggleBib('bib-icaca')">BibTeX</button>
-          </div>
-          <div class="bibtex-panel" id="bib-icaca">@inproceedings{srivastava2026adversarial,
+          <div class="pub-body">
+            <h3 class="pub-title">
+              <a href="files/Best_Paper_Award.pdf" target="_blank" rel="noopener noreferrer">Adversarial Prompt Injection Attacks on Large Language Models: Cryptographic Key Leakage and Defense Strategies</a>
+            </h3>
+            <p class="pub-meta">
+              <strong>Ravi Prakash Srivastava</strong>, Sourabh Sah, Kirti Kumari, Pavan Vovveti, Md. Shah Fahad — <em>ICACA 2026, Springer Nature LNNS</em> <span class="award-badge">Best Paper Award</span>
+            </p>
+            <p class="pub-desc">
+              Demonstrates how multi-turn context hijacking can gradually steer an LLM into leaking system prompts and cryptographic keys, and proposes instruction-hierarchy isolation and input-sanitization defenses.
+            </p>
+            <div class="pub-links">
+              <a class="link-chip" href="files/Best_Paper_Award.pdf" target="_blank" rel="noopener noreferrer">Award Certificate</a>
+              <button class="link-chip bibtex-btn" type="button" data-bibtex="@inproceedings{srivastava2026adversarial,
   title={Adversarial Prompt Injection Attacks on Large Language Models: Cryptographic Key Leakage and Defense Strategies},
   author={Srivastava, Ravi Prakash and Sah, Sourabh and Kumari, Kirti and Vovveti, Pavan and Fahad, Md. Shah},
   booktitle={Proceedings of the International Conference on Advances in Computing and Applications (ICACA 2026)},
   publisher={Springer Nature, Lecture Notes in Networks and Systems},
   year={2026},
   note={Best Paper Award}
-}</div>
+}">BibTeX</button>
+            </div>
+          </div>
         </article>
 
-        <!-- 2. Deepfake Video Detection -->
-        <article class="pub-item">
-          <div class="pub-title">
-            Deepfake Video Detection Using Face-Centric Processing and Frame Sampling
+        <article class="pub-card reveal">
+          <div class="pub-thumb">
+            <img src="assets/pub-ast.png" alt="AST-enhanced LLM pull request security review pipeline" loading="lazy" />
           </div>
-          <div class="pub-authors">
-            Sourabh Sah, <strong>Ravi Prakash Srivastava</strong>, Kirti Kumari, Md. Shah Fahad
+          <div class="pub-body">
+            <h3 class="pub-title">
+              <a href="https://github.com/er-ravi-srivastava/AI-Code-Review-Assistant-Dashboard---Java" target="_blank" rel="noopener noreferrer">AI-Powered Code Review Assistant: An AST-Enhanced LLM Pipeline for Detecting Security Vulnerabilities in Pull Requests</a>
+            </h3>
+            <p class="pub-meta">
+              Sairamakrishna BuchiReddy Karri, <strong>Ravi Prakash Srivastava</strong>, Kiran Kumar Kadimi Chenchu, Ravina Marilyn Banze, Ryan Banze — <em>ICNSBT 2026, Springer Nature LNNS (Accepted)</em>
+            </p>
+            <p class="pub-desc">
+              Grounds Groq LLaMA 3.3 (70B) reviews in deterministic JavaParser 3.25 AST metrics (McCabe cyclomatic complexity, God Methods) and OWASP regex pre-scans inside an asynchronous Spring Boot 3.2 GitHub webhook pipeline, catching CWE-89/798 flaws with zero false positives on clean code.
+            </p>
+            <div class="pub-links">
+              <a class="link-chip" href="https://github.com/er-ravi-srivastava/AI-Code-Review-Assistant-Dashboard---Java" target="_blank" rel="noopener noreferrer">Code</a>
+              <button class="link-chip bibtex-btn" type="button" data-bibtex="@inproceedings{karri2026aipowered,
+  title={AI-Powered Code Review Assistant: An AST-Enhanced LLM Pipeline for Detecting Security Vulnerabilities in Pull Requests},
+  author={Karri, Sairamakrishna BuchiReddy and Srivastava, Ravi Prakash and Chenchu, Kiran Kumar Kadimi and Banze, Ravina Marilyn and Banze, Ryan},
+  booktitle={Proceedings of the International Conference on Network Security and Blockchain Technology (ICNSBT 2026)},
+  publisher={Springer Nature, Lecture Notes in Networks and Systems},
+  year={2026}
+}">BibTeX</button>
+            </div>
           </div>
-          <div class="pub-venue">
-            Proceedings of the International Conference on Advances in Computing and Applications (ICACA 2026), Springer Nature LNNS [In press]
+        </article>
+
+        <article class="pub-card reveal">
+          <div class="pub-thumb">
+            <img src="assets/pub-lora-ewc.png" alt="LoRA plus EWC cross-domain abstractive summarization diagram" loading="lazy" />
           </div>
-          <p class="pub-desc">
-            Introduces targeted facial landmark sampling and temporal frame reduction to reduce inference overhead while preserving detection accuracy on synthetic video streams.
-          </p>
-          <div class="pub-links">
-            <button onclick="toggleBib('bib-deepfake')">BibTeX</button>
+          <div class="pub-body">
+            <h3 class="pub-title">
+              <a href="#research">Cross-Domain Abstractive Text Summarization: Mitigating Catastrophic Forgetting via Parameter-Efficient Fine-Tuning with Elastic Weight Consolidation</a>
+            </h3>
+            <p class="pub-meta">
+              <strong>Ravi Prakash Srivastava</strong>, Purnachandra Rao Dondapati — <em>M.Tech. Thesis &amp; Manuscript, IIIT Ranchi (2026)</em>
+            </p>
+            <p class="pub-desc">
+              Adapts <code>facebook/bart-large-cnn</code> (406M) from CNN/DailyMail news to BillSum legislative bills using rank-16 LoRA (2.36M trainable params, ~0.58%) regularized by a diagonal Fisher EWC penalty, reaching 44.46 in-domain and 41.05 cross-domain ROUGE-1 while curbing overfitting.
+            </p>
+            <div class="pub-links">
+              <button class="link-chip bibtex-btn" type="button" data-bibtex="@mastersthesis{srivastava2026crossdomain,
+  title={Cross-Domain Abstractive Text Summarization: Mitigating Catastrophic Forgetting via Parameter-Efficient Fine-Tuning with Elastic Weight Consolidation},
+  author={Srivastava, Ravi Prakash and Dondapati, Purnachandra Rao},
+  school={Indian Institute of Information Technology, Ranchi},
+  year={2026}
+}">BibTeX</button>
+            </div>
           </div>
-          <div class="bibtex-panel" id="bib-deepfake">@inproceedings{sah2026deepfake,
+        </article>
+
+        <article class="pub-card reveal">
+          <div class="pub-thumb">
+            <img src="assets/pub-deepfake.svg" alt="Face-centric deepfake video detection diagram" loading="lazy" />
+          </div>
+          <div class="pub-body">
+            <h3 class="pub-title">
+              <a href="#publications">Deepfake Video Detection Using Face-Centric Processing and Frame Sampling</a>
+            </h3>
+            <p class="pub-meta">
+              Sourabh Sah, <strong>Ravi Prakash Srivastava</strong>, Kirti Kumari, Md. Shah Fahad — <em>ICACA 2026, Springer Nature LNNS (In press)</em>
+            </p>
+            <p class="pub-desc">
+              Pairs targeted facial-region ROI extraction with strategic temporal frame sampling to preserve synthetic-artifact detection accuracy while lowering video inference overhead.
+            </p>
+            <div class="pub-links">
+              <button class="link-chip bibtex-btn" type="button" data-bibtex="@inproceedings{sah2026deepfake,
   title={Deepfake Video Detection Using Face-Centric Processing and Frame Sampling},
   author={Sah, Sourabh and Srivastava, Ravi Prakash and Kumari, Kirti and Fahad, Md. Shah},
   booktitle={Proceedings of the International Conference on Advances in Computing and Applications (ICACA 2026)},
   publisher={Springer Nature, Lecture Notes in Networks and Systems},
   year={2026}
-}</div>
+}">BibTeX</button>
+            </div>
+          </div>
         </article>
 
-        <!-- 3. AI Code Review -->
-        <article class="pub-item">
-          <div class="pub-title">
-            AI-Powered Code Review Assistant: Eliminating LLM Pipeline Using AST-Enhanced Hallucination to Analyze Pull Requests Automatically
+        <article class="pub-card reveal">
+          <div class="pub-thumb">
+            <img src="assets/pub-golfpose.png" alt="GolfPosePro wrist trajectory and swing phase segmentation" loading="lazy" />
           </div>
-          <div class="pub-authors">
-            Sairamakrishna BuchiReddy Karri, <strong>Ravi Prakash Srivastava</strong>, Kiran Kumar Kadimi Chenchu, Ravina Marilyn Banze, Ryan Banze
-          </div>
-          <div class="pub-venue">
-            Proceedings of the International Conference on Network Security and Blockchain Technology (ICNSBT 2026), Springer Nature LNNS [Accepted]
-          </div>
-          <p class="pub-desc">
-            Combines Abstract Syntax Tree (AST) validation with LLM code analysis to catch syntax and logic flaws automatically while suppressing false positive hallucinations.
-          </p>
-          <div class="pub-links">
-            <button onclick="toggleBib('bib-codereview')">BibTeX</button>
-          </div>
-          <div class="bibtex-panel" id="bib-codereview">@inproceedings{karri2026aipowered,
-  title={AI-Powered Code Review Assistant: Eliminating LLM Pipeline Using AST-Enhanced Hallucination to Analyze Pull Requests Automatically},
-  author={Karri, Sairamakrishna BuchiReddy and Srivastava, Ravi Prakash and Chenchu, Kiran Kumar Kadimi and Banze, Ravina Marilyn and Banze, Ryan},
-  booktitle={Proceedings of the International Conference on Network Security and Blockchain Technology (ICNSBT 2026)},
-  publisher={Springer Nature, Lecture Notes in Networks and Systems},
+          <div class="pub-body">
+            <h3 class="pub-title">
+              <a href="#publications">GolfPosePro: A Lightweight, Camera-Only Pipeline for Frame-by-Frame Golf Swing Phase Segmentation and Student-versus-Professional Comparison</a>
+            </h3>
+            <p class="pub-meta">
+              Sairamakrishna BuchiReddy Karri, <strong>Ravi Prakash Srivastava</strong>, Ravina Marilyn Banze, Ryan Banze — <em>Manuscript (2026)</em>
+            </p>
+            <p class="pub-desc">
+              Uses MediaPipe Pose lead-wrist tracking, moving-average smoothing, and velocity-gradient heuristics to segment six golf swing phases from monocular video and render slow-motion pro comparisons.
+            </p>
+            <div class="pub-links">
+              <button class="link-chip bibtex-btn" type="button" data-bibtex="@article{karri2026golfposepro,
+  title={GolfPosePro: A Lightweight, Camera-Only Pipeline for Frame-by-Frame Golf Swing Phase Segmentation and Student-versus-Professional Comparison},
+  author={Karri, Sairamakrishna BuchiReddy and Srivastava, Ravi Prakash and Banze, Ravina Marilyn and Banze, Ryan},
   year={2026}
-}</div>
+}">BibTeX</button>
+            </div>
+          </div>
         </article>
 
-        <!-- 4. IoT-HITS Journal -->
-        <article class="pub-item">
-          <div class="pub-title">
-            <a href="https://doi.org/10.1080/03772063.2025.2530182" target="_blank" rel="noopener noreferrer">IoT-HITS: An IoT Based Human Intrusion Detection System for Border Region Using Deep Learning</a>
+        <article class="pub-card reveal">
+          <div class="pub-thumb">
+            <img src="assets/pub-retinal.png" alt="Balanced few-shot episodic learning diagram" loading="lazy" />
           </div>
-          <div class="pub-authors">
-            <strong>Ravi Prakash Srivastava</strong>, Sanjay Dahiya, Aashish Nehra
+          <div class="pub-body">
+            <h3 class="pub-title">
+              <a href="https://arxiv.org/abs/2512.04967" target="_blank" rel="noopener noreferrer">Balanced Few-Shot Episodic Learning for Accurate Retinal Disease Diagnosis</a>
+            </h3>
+            <p class="pub-meta">
+              Jasmaine Khale, <strong>Ravi Prakash Srivastava</strong> — <em>arXiv preprint arXiv:2512.04967 [cs.CV], Dec 2025</em>
+            </p>
+            <p class="pub-desc">
+              Addresses severe class imbalance in ophthalmic imaging via class-balanced N-way K-shot episodic meta-learning, improving diagnostic sensitivity across rare retinal pathologies.
+            </p>
+            <div class="pub-links">
+              <a class="link-chip" href="https://arxiv.org/abs/2512.04967" target="_blank" rel="noopener noreferrer">arXiv</a>
+              <button class="link-chip bibtex-btn" type="button" data-bibtex="@article{khale2025balanced,
+  title={Balanced Few-Shot Episodic Learning for Accurate Retinal Disease Diagnosis},
+  author={Khale, Jasmaine and Srivastava, Ravi Prakash},
+  journal={arXiv preprint arXiv:2512.04967},
+  year={2025}
+}">BibTeX</button>
+            </div>
           </div>
-          <div class="pub-venue">
-            IETE Journal of Research, Taylor &amp; Francis, Vol. 71, Issue 11, July 2025
+        </article>
+
+        <article class="pub-card reveal">
+          <div class="pub-thumb">
+            <img src="assets/pub-iothits.png" alt="IoT-HITS border intrusion detection diagram" loading="lazy" />
           </div>
-          <p class="pub-desc">
-            Multi-sensor edge perimeter intrusion detection system combining lightweight deep learning classification with resilience to adversarial environmental noise.
-          </p>
-          <div class="pub-links">
-            <a href="https://doi.org/10.1080/03772063.2025.2530182" target="_blank" rel="noopener noreferrer">DOI</a>
-            <button onclick="toggleBib('bib-iothits')">BibTeX</button>
-          </div>
-          <div class="bibtex-panel" id="bib-iothits">@article{srivastava2025iothits,
+          <div class="pub-body">
+            <h3 class="pub-title">
+              <a href="https://doi.org/10.1080/03772063.2025.2530182" target="_blank" rel="noopener noreferrer">IoT-HITS: An IoT Based Human Intrusion Detection System for Border Region Using Deep Learning</a>
+            </h3>
+            <p class="pub-meta">
+              <strong>Ravi Prakash Srivastava</strong>, Sanjay Dahiya, Aashish Nehra — <em>IETE Journal of Research, Taylor &amp; Francis, Vol. 71, Issue 11, Jul 2025</em>
+            </p>
+            <p class="pub-desc">
+              Multi-sensor edge perimeter intrusion detection architecture combining lightweight deep learning classification with resilience to environmental noise in border deployments.
+            </p>
+            <div class="pub-links">
+              <a class="link-chip" href="https://doi.org/10.1080/03772063.2025.2530182" target="_blank" rel="noopener noreferrer">DOI</a>
+              <button class="link-chip bibtex-btn" type="button" data-bibtex="@article{srivastava2025iothits,
   title={IoT-HITS: An IoT Based Human Intrusion Detection System for Border Region Using Deep Learning},
   author={Srivastava, Ravi Prakash and Dahiya, Sanjay and Nehra, Aashish},
   journal={IETE Journal of Research},
   volume={71},
   number={11},
   year={2025},
-  publisher={Taylor \& Francis},
+  publisher={Taylor \&amp; Francis},
   doi={10.1080/03772063.2025.2530182}
-}</div>
+}">BibTeX</button>
+            </div>
+          </div>
         </article>
 
-        <!-- 5. Vehicle Accident Monitoring Journal -->
-        <article class="pub-item">
-          <div class="pub-title">
-            <a href="https://doi.org/10.1080/03772063.2022.2043787" target="_blank" rel="noopener noreferrer">Smart City Vehicle Accident Monitoring and Detection System Using (MEMS, GSM, GPS) Raspberry Pi 4</a>
+        <article class="pub-card reveal">
+          <div class="pub-thumb">
+            <img src="assets/pub-accident.png" alt="Smart city vehicle accident detection hardware architecture" loading="lazy" />
           </div>
-          <div class="pub-authors">
-            Ajay Kumar, Mohammad Amir Khusru Akhtar, Abhishek Pandey, <strong>Ravi Prakash Srivastava</strong>
-          </div>
-          <div class="pub-venue">
-            IETE Journal of Research, Taylor &amp; Francis, Vol. 69, Issue 11, pp. 8121–8129, March 2022
-          </div>
-          <p class="pub-desc">
-            Edge telematics hardware alert architecture using MEMS accelerometer vectors, GPS mapping, and GSM dispatch for automated collision severity classification.
-          </p>
-          <div class="pub-links">
-            <a href="https://doi.org/10.1080/03772063.2022.2043787" target="_blank" rel="noopener noreferrer">DOI</a>
-            <button onclick="toggleBib('bib-accident')">BibTeX</button>
-          </div>
-          <div class="bibtex-panel" id="bib-accident">@article{kumar2022smartcity,
+          <div class="pub-body">
+            <h3 class="pub-title">
+              <a href="https://doi.org/10.1080/03772063.2022.2043787" target="_blank" rel="noopener noreferrer">Smart City Vehicle Accident Monitoring and Detection System Using (MEMS, GSM, GPS) Raspberry Pi 4</a>
+            </h3>
+            <p class="pub-meta">
+              Ajay Kumar, Mohammad Amir Khusru Akhtar, Abhishek Pandey, <strong>Ravi Prakash Srivastava</strong> — <em>IETE Journal of Research, Vol. 69, Issue 11, pp. 8121–8129, Mar 2022</em>
+            </p>
+            <p class="pub-desc">
+              Embedded telematics system fusing MEMS accelerometer vectors, GPS localization, and GSM emergency dispatch on Raspberry Pi 4 for automated collision severity detection.
+            </p>
+            <div class="pub-links">
+              <a class="link-chip" href="https://doi.org/10.1080/03772063.2022.2043787" target="_blank" rel="noopener noreferrer">DOI</a>
+              <button class="link-chip bibtex-btn" type="button" data-bibtex="@article{kumar2022smartcity,
   title={Smart City Vehicle Accident Monitoring and Detection System Using (MEMS, GSM, GPS) Raspberry Pi 4},
   author={Kumar, Ajay and Akhtar, Mohammad Amir Khusru and Pandey, Abhishek and Srivastava, Ravi Prakash},
   journal={IETE Journal of Research},
@@ -961,324 +382,133 @@ permalink: /
   number={11},
   pages={8121--8129},
   year={2022},
-  publisher={Taylor \& Francis},
+  publisher={Taylor \&amp; Francis},
   doi={10.1080/03772063.2022.2043787}
-}</div>
+}">BibTeX</button>
+            </div>
+          </div>
         </article>
 
-        <!-- 6. Retinal Disease Preprint -->
-        <article class="pub-item">
-          <div class="pub-title">
-            <a href="https://arxiv.org/abs/2512.04967" target="_blank" rel="noopener noreferrer">Balanced Few-Shot Episodic Learning for Accurate Retinal Disease Diagnosis</a>
-          </div>
-          <div class="pub-authors">
-            Jasmaine Khale, <strong>Ravi Prakash Srivastava</strong>
-          </div>
-          <div class="pub-venue">
-            arXiv preprint arXiv:2512.04967, December 2025
-          </div>
-          <p class="pub-desc">
-            Mitigates severe class imbalance in ophthalmic datasets using episodic meta-learning to improve diagnostic sensitivity across rare pathologies.
+      </div>
+    </section>
+
+    <!-- Open Source & Systems -->
+    <section id="projects" class="section reveal">
+      <h2 class="section-title">Open Source &amp; Systems</h2>
+      <div class="sys-grid">
+        <article class="sys-card">
+          <h3 class="sys-title">
+            <a href="https://github.com/er-ravi-srivastava/LLM-ELL" target="_blank" rel="noopener noreferrer">LLM-ELL: Law of Equilearning</a>
+          </h3>
+          <p class="sys-desc">
+            Self-contained reproduction suite for <em>Phys. Rev. E</em> (2025) bundling all 11 probing datasets locally, float64 OLS stability, and multi-architecture (Transformer, RWKV, Mamba) CI verification.
           </p>
           <div class="pub-links">
-            <a href="https://arxiv.org/abs/2512.04967" target="_blank" rel="noopener noreferrer">arXiv</a>
-            <button onclick="toggleBib('bib-retinal')">BibTeX</button>
+            <a class="link-chip" href="https://github.com/er-ravi-srivastava/LLM-ELL" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
-          <div class="bibtex-panel" id="bib-retinal">@article{khale2025balanced,
-  title={Balanced Few-Shot Episodic Learning for Accurate Retinal Disease Diagnosis},
-  author={Khale, Jasmaine and Srivastava, Ravi Prakash},
-  journal={arXiv preprint arXiv:2512.04967},
-  year={2025}
-}</div>
         </article>
 
+        <article class="sys-card">
+          <h3 class="sys-title">
+            <a href="https://github.com/er-ravi-srivastava/vulnerability-management" target="_blank" rel="noopener noreferrer">SAST + DAST Security Platform</a>
+          </h3>
+          <p class="sys-desc">
+            Automated web vulnerability scanner combining Semgrep/Bandit static checks, anti-SSRF defenses, dynamic SQLi/XSS/CSRF probes, and remediation playbooks in an interactive dashboard.
+          </p>
+          <div class="pub-links">
+            <a class="link-chip" href="https://github.com/er-ravi-srivastava/vulnerability-management" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="link-chip" href="https://vulnerability-management-app.streamlit.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+          </div>
+        </article>
+
+        <article class="sys-card">
+          <h3 class="sys-title">
+            <a href="https://github.com/er-ravi-srivastava/physics-olympiad-llm-evaluation" target="_blank" rel="noopener noreferrer">Physics Olympiad LLM Evaluation</a>
+          </h3>
+          <p class="sys-desc">
+            End-to-end reproducible evaluation pipeline for GPT-4o and o1-preview on 2022–2024 German Physics Olympiad mechanics tasks (PRPER 2025) using official scoring rubrics.
+          </p>
+          <div class="pub-links">
+            <a class="link-chip" href="https://github.com/er-ravi-srivastava/physics-olympiad-llm-evaluation" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+
+        <article class="sys-card">
+          <h3 class="sys-title">
+            <a href="https://github.com/er-ravi-srivastava/End-to-end-machine-learning-project-with-MLFlow" target="_blank" rel="noopener noreferrer">Production MLOps &amp; Governance</a>
+          </h3>
+          <p class="sys-desc">
+            Standardized ML lifecycle pipeline with MLflow experiment tracking, automated data-schema validation, Docker containerization, and GitHub Actions CI/CD.
+          </p>
+          <div class="pub-links">
+            <a class="link-chip" href="https://github.com/er-ravi-srivastava/End-to-end-machine-learning-project-with-MLFlow" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+
+        <article class="sys-card">
+          <h3 class="sys-title">
+            <a href="https://github.com/er-ravi-srivastava/detailed-balance-llm" target="_blank" rel="noopener noreferrer">Detailed Balance in LLM Agents</a>
+          </h3>
+          <p class="sys-desc">
+            Experimental codebase analyzing Markov state transitions and variational potential functions in LLM-driven constrained-word and symbolic-regression agents.
+          </p>
+          <div class="pub-links">
+            <a class="link-chip" href="https://github.com/er-ravi-srivastava/detailed-balance-llm" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </article>
+
+        <article class="sys-card">
+          <h3 class="sys-title">
+            <a href="https://llm-semantic-cache.streamlit.app/" target="_blank" rel="noopener noreferrer">LLM Semantic Cache &amp; Router</a>
+          </h3>
+          <p class="sys-desc">
+            Vector-similarity caching layer built with FastAPI and Redis that retrieves responses via semantic proximity, cutting LLM inference cost and latency by ~40%.
+          </p>
+          <div class="pub-links">
+            <a class="link-chip" href="https://llm-semantic-cache.streamlit.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Engineering & Systems -->
-    <section id="systems">
-      <h2 class="section-heading">Systems &amp; Open Source</h2>
-      <div class="project-list">
-
-        <div class="project-item">
-          <div class="project-head">
-            <div class="project-title">
-              <a href="https://llm-semantic-cache.streamlit.app/" target="_blank" rel="noopener noreferrer">LLM Semantic Cache &amp; Latency Router</a>
-            </div>
-            <div class="project-links">
-              <a href="https://llm-semantic-cache.streamlit.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
-              <a href="https://github.com/er-ravi-srivastava" target="_blank" rel="noopener noreferrer">Code</a>
-            </div>
-          </div>
-          <p class="project-desc">
-            High-throughput semantic caching layer routing natural language prompts via vector embeddings rather than rigid string matches, trimming API inference cost and latency by ~40%.
-          </p>
-          <div class="project-tags">
-            <span class="tag-chip">Python</span>
-            <span class="tag-chip">Redis</span>
-            <span class="tag-chip">Vector Embeddings</span>
-            <span class="tag-chip">FastAPI</span>
-            <span class="tag-chip">Streamlit</span>
-          </div>
-        </div>
-
-        <div class="project-item">
-          <div class="project-head">
-            <div class="project-title">
-              <a href="https://vulnerability-management-app.streamlit.app/" target="_blank" rel="noopener noreferrer">AI-Powered Vulnerability Management Platform (SAST + DAST)</a>
-            </div>
-            <div class="project-links">
-              <a href="https://vulnerability-management-app.streamlit.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
-              <a href="https://github.com/er-ravi-srivastava/vulnerability-management" target="_blank" rel="noopener noreferrer">Code</a>
-            </div>
-          </div>
-          <p class="project-desc">
-            Vulnerability management platform integrating Static (SAST) and Dynamic (DAST) Application Security Testing for Web applications. Automated static code analysis with Semgrep for early detection of security vulnerabilities, and built an interactive Streamlit dashboard for real-time visualization, severity classification, and remediation recommendations.
-          </p>
-          <div class="project-tags">
-            <span class="tag-chip">Python</span>
-            <span class="tag-chip">Streamlit</span>
-            <span class="tag-chip">Docker</span>
-            <span class="tag-chip">Semgrep</span>
-            <span class="tag-chip">Bandit</span>
-            <span class="tag-chip">OWASP Top 10</span>
-            <span class="tag-chip">SAST</span>
-            <span class="tag-chip">DAST</span>
-          </div>
-        </div>
-
-        <div class="project-item">
-          <div class="project-head">
-            <div class="project-title">
-              <a href="https://github.com/er-ravi-srivastava/End-to-end-machine-learning-project-with-MLFlow" target="_blank" rel="noopener noreferrer">Production MLOps Pipeline &amp; Governance</a>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/er-ravi-srivastava/End-to-end-machine-learning-project-with-MLFlow" target="_blank" rel="noopener noreferrer">Code</a>
-            </div>
-          </div>
-          <p class="project-desc">
-            Standardized end-to-end machine learning infrastructure with MLflow experiment tracking, automated schema validation, containerization, and GitHub Actions CI/CD deployment.
-          </p>
-          <div class="project-tags">
-            <span class="tag-chip">Python</span>
-            <span class="tag-chip">MLflow</span>
-            <span class="tag-chip">Docker</span>
-            <span class="tag-chip">GitHub Actions</span>
-            <span class="tag-chip">Flask</span>
-          </div>
-        </div>
-
-        <div class="project-item">
-          <div class="project-head">
-            <div class="project-title">
-              Cross-Domain PEFT Summarizer (Master's Thesis)
-            </div>
-          </div>
-          <p class="project-desc">
-            Adapts BART-large-CNN from news summarization to legal documents (BillSum) using LoRA combined with Elastic Weight Consolidation (EWC) to preserve pre-trained knowledge, fine-tuning under 1% (~2M parameters) of the model.
-          </p>
-          <div class="project-tags">
-            <span class="tag-chip">PyTorch</span>
-            <span class="tag-chip">Hugging Face</span>
-            <span class="tag-chip">Transformers</span>
-            <span class="tag-chip">LoRA</span>
-            <span class="tag-chip">EWC</span>
-            <span class="tag-chip">Master's Thesis</span>
-          </div>
-        </div>
-
-        <div class="project-item">
-          <div class="project-head">
-            <div class="project-title">
-              <a href="https://github.com/er-ravi-srivastava/Credit-Card-Fraud-Detection" target="_blank" rel="noopener noreferrer">Credit Card Fraud Detection Engine</a>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/er-ravi-srivastava/Credit-Card-Fraud-Detection" target="_blank" rel="noopener noreferrer">Code</a>
-            </div>
-          </div>
-          <p class="project-desc">
-            Financial anomaly detection pipeline benchmarked across ensemble classifiers handling extreme class imbalance via SMOTE, optimizing cost-sensitive precision-recall trade-offs.
-          </p>
-          <div class="project-tags">
-            <span class="tag-chip">Python</span>
-            <span class="tag-chip">Scikit-learn</span>
-            <span class="tag-chip">SMOTE</span>
-            <span class="tag-chip">Random Forest</span>
-          </div>
-        </div>
-
-      </div>
+    <!-- Services -->
+    <section id="services" class="services section reveal">
+      <h2 class="section-title">Services &amp; Honors</h2>
+      <ul>
+        <li><strong>Peer Reviewer:</strong> International Conference on Innovations in Computing, Communication, and Sustainable Technologies (ICICST 2026), NIT Jalandhar (<a href="files/Reviewer_Ravi_Prakash_Srivastava.pdf" target="_blank" rel="noopener noreferrer">Certificate</a>).</li>
+        <li><strong>Awards &amp; Scholarships:</strong> <a href="files/Best_Paper_Award.pdf" target="_blank" rel="noopener noreferrer">Best Paper Award (ICACA 2026)</a>; <a href="files/IETE_Postgraduate_Scholarship.pdf" target="_blank" rel="noopener noreferrer">IETE Postgraduate Scholarship (2024–2026)</a>.</li>
+        <li><strong>Professional Membership:</strong> Associate Member (<strong>AMIETE</strong>), Institution of Electronics and Telecommunication Engineers (IETE), India (Since 2022).</li>
+      </ul>
     </section>
 
-    <!-- Professional Experience -->
-    <section id="experience">
-      <h2 class="section-heading">Experience</h2>
-      <div class="timeline-list">
-
-        <div class="timeline-item">
-          <div class="timeline-head">
-            <span class="timeline-title">Software Engineer</span>
-            <span class="timeline-date">Mar 2026 – Present</span>
-          </div>
-          <div class="timeline-subtitle">SS Software Solutions LLC · USA</div>
-          <ul class="timeline-bullets">
-            <li>Built security-focused ML infrastructure: drift detection and observability monitoring for production models, JSON-schema structured logging, and model versioning (MLflow, DVC), making model degradation under changing data visible early and cutting incident diagnosis time by ~40%.</li>
-            <li>Applied static analysis for vulnerability detection in GitHub Actions CI/CD: SAST (Semgrep, Bandit) and dependency scanning to catch vulnerable code patterns before deployment, reducing security-review effort.</li>
-            <li>Performed STRIDE threat modeling of ML workflows, identifying attack surfaces (data, model, and pipeline) and embedding security and governance controls into the development lifecycle.</li>
-          </ul>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-head">
-            <span class="timeline-title">Machine Learning Intern</span>
-            <span class="timeline-date">Aug 2022 – Feb 2023</span>
-          </div>
-          <div class="timeline-subtitle">Centre for Development of Advanced Computing (C-DAC), Govt. of India · Hyderabad, India</div>
-          <ul class="timeline-bullets">
-            <li>Developed supervised ML models to predict student academic performance from educational data.</li>
-            <li>Implemented and benchmarked Decision Tree, Random Forest and Support Vector Machine classifiers, building the experimental evaluation skills used in my later research.</li>
-          </ul>
-        </div>
-
-      </div>
+    <!-- Contact -->
+    <section id="contact" class="section reveal">
+      <h2 class="section-title">Contact</h2>
+      <p>Email: <a href="mailto:raviprakashshrivastav7@gmail.com">raviprakashshrivastav7@gmail.com</a></p>
+      <p>
+        Profiles:
+        <a href="https://scholar.google.com/citations?user=sElDRIMAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a> ·
+        <a href="https://orcid.org/0009-0009-3255-8758" target="_blank" rel="noopener noreferrer">ORCID</a> ·
+        <a href="https://www.linkedin.com/in/ravi-prakash-sri/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+        <a href="https://github.com/er-ravi-srivastava" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
     </section>
+  </main>
 
-    <!-- Education & Recognition -->
-    <section id="education">
-      <h2 class="section-heading">Education</h2>
-      <div class="timeline-list">
-
-        <div class="timeline-item">
-          <div class="timeline-head">
-            <span class="timeline-title">Master of Technology (M.Tech) in Data Science &amp; AI</span>
-            <span class="timeline-date">2024 – 2026</span>
-          </div>
-          <div class="timeline-subtitle">Indian Institute of Information Technology (IIIT), Ranchi, India · <strong>CGPA: 8.79 / 10</strong></div>
-          <ul class="timeline-bullets">
-            <li>Recipient of the national <strong>IETE Postgraduate Scholarship (2024–2026)</strong> for academic excellence.</li>
-            <li>Thesis: <em>Cross-Domain Text Summarization Using Transformer Models</em>.</li>
-          </ul>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-head">
-            <span class="timeline-title">Bachelor of Technology (B.Tech) in Information Technology</span>
-            <span class="timeline-date">2018 – 2022</span>
-          </div>
-          <div class="timeline-subtitle">North-Eastern Hill University (NEHU), Shillong, India · <strong>CGPA: 7.85 / 10</strong></div>
-          <ul class="timeline-bullets">
-            <li>Awarded <strong>Associate Membership (AMIETE)</strong> of the Institution of Electronics and Telecommunication Engineers (IETE), India (Since 2022).</li>
-            <li>Thesis: <em>IoT-HITS: Edge Deep Learning Intrusion Detection for Border Perimeters</em>.</li>
-          </ul>
-        </div>
-
+  <!-- BibTeX Modal -->
+  <div id="bibtex-modal" class="modal-backdrop" hidden aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <span id="modal-title" class="modal-title">BibTeX Citation</span>
+        <button id="modal-close" class="modal-close" type="button" aria-label="Close BibTeX dialog">&times;</button>
       </div>
-    </section>
-
-    <!-- Technical Skills -->
-    <section id="skills">
-      <h2 class="section-heading">Technical Skills</h2>
-      <div class="skills-grid">
-        <div class="skill-card">
-          <div class="skill-label">Programming Languages</div>
-          <div class="skill-values">Python, C++, Java, JavaScript</div>
-        </div>
-        <div class="skill-card">
-          <div class="skill-label">Security</div>
-          <div class="skill-values">Static Analysis, SAST + DAST, Dependency Scanning, STRIDE Threat Modeling, LLM Security, Prompt Injection</div>
-        </div>
-        <div class="skill-card">
-          <div class="skill-label">LLMs &amp; NLP</div>
-          <div class="skill-values">LLMs, Transformers, PEFT (LoRA), Continual Learning (EWC), Text Summarization</div>
-        </div>
-        <div class="skill-card">
-          <div class="skill-label">MLOps</div>
-          <div class="skill-values">MLflow, DVC, Docker, Git, GitHub Actions (CI/CD), Model Monitoring</div>
-        </div>
-        <div class="skill-card">
-          <div class="skill-label">Systems</div>
-          <div class="skill-values">Linux / Unix, High-Performance Computing (HPC)</div>
-        </div>
-        <div class="skill-card">
-          <div class="skill-label">Languages</div>
-          <div class="skill-values">English, Hindi</div>
-        </div>
+      <pre id="bibtex-code" class="modal-pre"></pre>
+      <div class="modal-actions">
+        <button id="bibtex-copy" class="btn primary" type="button">Copy BibTeX</button>
       </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-      <div>&copy; 2026 Ravi Prakash Srivastava · Published with academic simplicity.</div>
-      <div><a href="#">Back to top ↑</a></div>
-    </footer>
-
+    </div>
   </div>
 
-  <div id="toast" role="status" aria-live="polite"></div>
-
-  <script>
-    // Theme toggle
-    const themeBtn = document.getElementById('theme-btn');
-    const themeIcon = document.getElementById('theme-icon');
-    const themeLabel = document.getElementById('theme-label');
-
-    function syncTheme() {
-      const isDark = document.documentElement.classList.contains('dark');
-      themeIcon.textContent = isDark ? '☀' : '◐';
-      themeLabel.textContent = isDark ? 'Light' : 'Dark';
-    }
-
-    themeBtn.addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('site-theme', isDark ? 'dark' : 'light');
-      syncTheme();
-    });
-    syncTheme();
-
-    // Toast notification
-    const toast = document.getElementById('toast');
-    let toastTimer = null;
-    function showToast(msg) {
-      if (!toast) return;
-      toast.textContent = msg;
-      toast.classList.add('show');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
-    }
-
-    // Email copy on click (assembled at runtime to thwart scrapers)
-    const _u = 'raviprakashshrivastav7', _d = 'gmail.com';
-    document.querySelectorAll('.email-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const email = _u + '@' + _d;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(email).then(() => {
-            showToast('Email copied to clipboard: ' + email);
-          }).catch(() => {
-            window.location.href = 'mailto:' + email;
-          });
-        } else {
-          window.location.href = 'mailto:' + email;
-        }
-      });
-    });
-
-    // BibTeX toggle & copy
-    function toggleBib(id) {
-      const panel = document.getElementById(id);
-      if (!panel) return;
-      const wasOpen = panel.classList.contains('show');
-      document.querySelectorAll('.bibtex-panel').forEach(p => p.classList.remove('show'));
-      if (!wasOpen) {
-        panel.classList.add('show');
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(panel.innerText).then(() => {
-            showToast('BibTeX citation copied to clipboard!');
-          });
-        }
-      }
-    }
-  </script>
-
+  <script src="script.js"></script>
 </body>
 </html>
