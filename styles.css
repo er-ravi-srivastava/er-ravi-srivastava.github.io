@@ -352,6 +352,7 @@ main.container {
 .btn.scholar { --btn-accent: #1a73e8; }
 .btn.resume  { --btn-accent: #2563eb; }
 .btn.orcid   { --btn-accent: #3f7d20; }
+.btn.researchgate { --btn-accent: #007a6c; }
 .btn.linkedin { --btn-accent: #0a66c2; }
 .btn.github  { --btn-accent: #171515; }
 .btn.x       { --btn-accent: #000000; }
